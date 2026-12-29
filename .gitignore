@@ -1,0 +1,19 @@
+# Build output (CMake presets put everything under build/)
+/build/
+/cmake-build-*/
+compile_commands.json
+.cache/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# direnv
+.envrc
+.direnv/
+
+# Lint tools (scripts/setup-ubuntu.sh --lint)
+.venv-lint/

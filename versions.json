@@ -1,0 +1,39 @@
+{
+  "$comment": "Single source of truth for toolchain and dependency versions. Read by cmake/, scripts/ and CI. Change versions here, nowhere else.",
+  "toolchain": {
+    "cmake_min": "3.28",
+    "cxx_standard": 20,
+    "gcc_min": "13",
+    "msvc_min": "19.38",
+    "ninja_min": "1.11"
+  },
+  "cpp_deps": {
+    "eigen": {
+      "version": "5.0.1",
+      "url": "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz",
+      "sha256": "e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec"
+    },
+    "googletest": {
+      "version": "1.18.0",
+      "url": "https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz",
+      "sha256": "6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5"
+    }
+  },
+  "opencv": {
+    "$comment": "WPILib's prebuilt OpenCV. Fetched by cmake/OpenCV.cmake. sha256 keys are Maven classifiers.",
+    "version": "4.10.0-3",
+    "base_url": "https://frcmaven.wpi.edu/artifactory/release/edu/wpi/first/thirdparty/frc2025/opencv/opencv-cpp",
+    "sha256": {
+      "headers": "b5b7c4a73300b71b96569a26041bc59702b6d4974e60725a569e2d50b140d65e",
+      "linuxx86-64": "f2d9b51c752bbef26cf613d999054fca2f38e622fa503d32d42c4a6895092c43",
+      "linuxarm64": "be814284499e70c94c11934f2ab6ce2f90714f76031d3384957f071cec7f30bc",
+      "windowsx86-64": "c230df0a5c26ce77a02638e2f1902d459830e33c1e0b99c3b505135b2687ddf4",
+      "windowsx86-64debug": "ef670782658e7d5b9c50235197c7bf4fa650a9c4125b67a92fd4cdb7c6f77c0a"
+    }
+  },
+  "tools": {
+    "clang_format_major": "21",
+    "gersemi": "0.29.2",
+    "actionlint": "1.7.12"
+  }
+}
