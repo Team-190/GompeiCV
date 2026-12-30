@@ -33,6 +33,7 @@
   },
   "tools": {
     "clang_format_major": "21",
+    "clang_tidy_major": "21",
     "gersemi": "0.29.2",
     "actionlint": "1.7.12"
   }

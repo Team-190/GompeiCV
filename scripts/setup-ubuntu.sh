@@ -3,16 +3,22 @@
 # versions pinned in versions.json. Used by CI and by developers who aren't
 # on NixOS. Needs root (run with sudo, or as root in a container).
 #
-# Usage: scripts/setup-ubuntu.sh [--lint]
-#   --lint  also install the lint tools (clang-format, gersemi, actionlint)
+# Usage: scripts/setup-ubuntu.sh [--lint] [--coverage] [--tidy]
+#   --lint      also install the lint tools (clang-format, gersemi, actionlint)
+#   --coverage  also install Clang and LLVM, for scripts/coverage.sh
+#   --tidy      also install clang-tidy, for scripts/tidy.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LINT=0
+COVERAGE=0
+TIDY=0
 for arg in "$@"; do
   case "$arg" in
     --lint) LINT=1 ;;
-    -h|--help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --coverage) COVERAGE=1 ;;
+    --tidy) TIDY=1 ;;
+    -h|--help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
@@ -41,6 +47,17 @@ check() {
 check cmake "$(cmake --version | head -1 | awk '{print $3}')" "$(ver .toolchain.cmake_min)"
 check gcc "$(gcc -dumpfullversion)" "$(ver .toolchain.gcc_min)"
 check ninja "$(ninja --version)" "$(ver .toolchain.ninja_min)"
+
+if [[ $COVERAGE == 1 ]]; then
+  $SUDO apt-get install -y -q --no-install-recommends clang llvm libclang-rt-dev
+fi
+
+if [[ $TIDY == 1 ]]; then
+  # Exactly this version: newer ones add checks, which would fail CI by themselves.
+  ct_major=$(ver .tools.clang_tidy_major)
+  $SUDO apt-get install -y -q --no-install-recommends "clang-tidy-$ct_major"
+  $SUDO ln -sf "/usr/bin/clang-tidy-$ct_major" /usr/local/bin/clang-tidy
+fi
 
 if [[ $LINT == 1 ]]; then
   cf_major=$(ver .tools.clang_format_major)

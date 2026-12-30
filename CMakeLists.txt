@@ -20,6 +20,10 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 option(GOMPEILENS_TESTS "Build the tests" ${PROJECT_IS_TOP_LEVEL})
 option(GOMPEILENS_WERROR "Treat compiler warnings as errors" OFF)
 option(GOMPEILENS_SANITIZE "Build with AddressSanitizer and UBSan (GCC/Clang)" OFF)
+option(GOMPEILENS_COVERAGE "Count the lines, branches and conditions the tests run (Clang)" OFF)
+if(GOMPEILENS_COVERAGE AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  message(FATAL_ERROR "GOMPEILENS_COVERAGE needs Clang: use the linux-coverage preset")
+endif()
 
 include(cmake/CompilerWarnings.cmake)
 include(cmake/Dependencies.cmake)
@@ -27,7 +31,7 @@ if(GOMPEILENS_TESTS)
   enable_testing()
 endif()
 
-add_library(gompeilens src/version.cpp)
+add_library(gompeilens src/lens.cpp src/opencv.cpp src/version.cpp)
 add_library(gompeilens::gompeilens ALIAS gompeilens)
 target_include_directories(gompeilens PUBLIC include)
 target_compile_definitions(gompeilens PRIVATE GOMPEILENS_VERSION="${PROJECT_VERSION}")
@@ -36,7 +40,14 @@ set_target_properties(gompeilens PROPERTIES POSITION_INDEPENDENT_CODE ON)
 gompeilens_target_defaults(gompeilens)
 
 if(GOMPEILENS_TESTS)
-  add_executable(gompeilens_tests tests/version_test.cpp)
+  add_executable(
+    gompeilens_tests
+    tests/jacobian_test.cpp
+    tests/lens_test.cpp
+    tests/projection_test.cpp
+    tests/unprojection_test.cpp
+    tests/version_test.cpp
+  )
   target_link_libraries(gompeilens_tests PRIVATE gompeilens::gompeilens GTest::gtest_main)
   target_compile_definitions(gompeilens_tests PRIVATE GOMPEILENS_VERSION="${PROJECT_VERSION}")
   if(COMMAND gompeilens_copy_opencv_libs)

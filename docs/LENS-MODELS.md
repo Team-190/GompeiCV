@@ -1,6 +1,6 @@
 # Lens models
 
-> **Status:** design draft, no code yet. Built in [Stage 0](stages/STAGE-0-lens-models.md). Claims about OpenCV were checked against the pinned 4.10.0 headers, and by running the library where noted.
+> **Status:** projection, its Jacobian and undistortion are written. Built in [Stage 0](stages/STAGE-0-lens-models.md). Claims about OpenCV were checked against the pinned 4.10.0 headers, and by running the library where noted.
 
 A lens model turns a 3D point in front of the camera into a pixel. Calibration, guided capture and undistortion all go through the one described here, and nothing else in the library knows which model is in use ([D2](decisions/D2-one-lens-interface.md)).
 
@@ -16,7 +16,7 @@ A lens model turns a 3D point in front of the camera into a pixel. Calibration, 
 `fx`, `fy`, `cx` and `cy` in pixels, plus one set of distortion coefficients:
 
 ```cpp
-std::variant<OpenCvDistortion, FisheyeDistortion>
+std::variant<OpenCVDistortion, FisheyeDistortion>
 ```
 
 | Model | Coefficients, in OpenCV's order | Count |
@@ -75,7 +75,7 @@ The number of distortion columns depends on the model, so callers ask how many i
 
 ## Undistortion
 
-The other direction, pixel → viewing ray, has no closed form in either model, so OpenCV iterates (`cv::undistortPoints`, `cv::fisheye::undistortPoints`). Ours wraps those, and reports a pixel that doesn't converge instead of returning a wrong ray. The check: project the ray again and compare with the pixel.
+The other direction, pixel → viewing ray, has no closed form in either model, so OpenCV iterates (`cv::undistortPoints`, `cv::fisheye::undistortPoints`). Ours wraps those, and is called `unproject`. It returns nothing for a pixel that does not converge, instead of a wrong ray. The check: project the ray again, which must land within 1e-6 px of the pixel.
 
 ## Where the code goes
 
@@ -83,8 +83,9 @@ The other direction, pixel → viewing ray, has no closed form in either model, 
 |---|---|
 | `include/gompeilens/intrinsics.hpp` | The intrinsics and both distortion types |
 | `include/gompeilens/lens.hpp` | Projection, Jacobian and undistortion, in Eigen types |
-| `src/lens.cpp` | The only file that looks at which model is in use, and where Eigen and OpenCV types meet |
-| `tests/lens_test.cpp` | The tests in [Testing and CI](TESTING-AND-CI.md#unit-tests) |
+| `src/lens.cpp` | The only file that looks at which model is in use |
+| `src/opencv.hpp`, `src/opencv.cpp` | Conversions between our types and OpenCV's, private to the library |
+| `tests/lens_test.cpp`, `tests/projection_test.cpp`, `tests/jacobian_test.cpp`, `tests/unprojection_test.cpp` | The tests in [Testing and CI](TESTING-AND-CI.md#unit-tests) |
 
 ## Open questions
 

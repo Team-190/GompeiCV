@@ -1,0 +1,175 @@
+#include "gompeilens/lens.hpp"
+
+#include <opencv2/calib3d.hpp>
+#include <optional>
+#include <span>
+#include <variant>
+#include <vector>
+
+#include "gompeilens/intrinsics.hpp"
+#include "opencv.hpp"
+
+namespace gompeilens {
+namespace {
+
+// How far, in pixels, a direction may land from its pixel when projected again.
+constexpr double kMaxRoundTripError = 1e-6;
+
+std::vector<cv::Point2d> projectAll(const OpenCVDistortion& distortion,
+                                    const std::vector<cv::Point3d>& points, const BoardPose& pose,
+                                    const cv::Matx33d& cameraMatrix,
+                                    cv::OutputArray jacobian = cv::noArray()) {
+  std::vector<cv::Point2d> projections;
+  cv::projectPoints(points, toVec3d(pose.rotation), toVec3d(pose.translation), cameraMatrix,
+                    distortion.distortionCoefficients(), projections, jacobian);
+  return projections;
+}
+
+std::vector<cv::Point2d> projectAll(const FisheyeDistortion& distortion,
+                                    const std::vector<cv::Point3d>& points, const BoardPose& pose,
+                                    const cv::Matx33d& cameraMatrix,
+                                    cv::OutputArray jacobian = cv::noArray()) {
+  std::vector<cv::Point2d> projections;
+  cv::fisheye::projectPoints(points, projections, toVec3d(pose.rotation), toVec3d(pose.translation),
+                             cameraMatrix, distortion.distortionCoefficients(), 0, jacobian);
+  return projections;
+}
+
+Eigen::MatrixXd reorder(const OpenCVDistortion&, const Eigen::MatrixXd& jacobian) {
+  Eigen::MatrixXd result(jacobian.rows(), jacobian.cols());
+  result << jacobian.rightCols(18), jacobian.leftCols(6);
+  return result;
+}
+
+Eigen::MatrixXd reorder(const FisheyeDistortion&, const Eigen::MatrixXd& jacobian) {
+  return jacobian.leftCols(14);
+}
+
+std::vector<Eigen::Vector2d> unprojectAll(const OpenCVDistortion& distortion,
+                                          const std::vector<cv::Point2d>& pixels,
+                                          const cv::Matx33d& cameraMatrix) {
+  std::vector<cv::Point2d> unprojections;
+  auto const criteria =
+      cv::TermCriteria(cv::TermCriteria::MAX_ITER + cv::TermCriteria::EPS, 100, 1e-12);
+  cv::undistortPoints(pixels, unprojections, cameraMatrix, distortion.distortionCoefficients(),
+                      cv::noArray(), cv::noArray(), criteria);
+  return toVector2d(unprojections);
+}
+
+std::vector<Eigen::Vector2d> unprojectAll(const FisheyeDistortion& distortion,
+                                          const std::vector<cv::Point2d>& pixels,
+                                          const cv::Matx33d& cameraMatrix) {
+  std::vector<cv::Point2d> unprojections;
+  auto const criteria =
+      cv::TermCriteria(cv::TermCriteria::MAX_ITER + cv::TermCriteria::EPS, 100, 1e-12);
+  cv::fisheye::undistortPoints(pixels, unprojections, cameraMatrix,
+                               distortion.distortionCoefficients(), cv::noArray(), cv::noArray(),
+                               criteria);
+  return toVector2d(unprojections);
+}
+
+}  // namespace
+
+int intrinsicCount(const Intrinsics& intrinsics) {
+  return 4 + std::visit([](const auto& distortion) { return distortion.kCoefficientCount; },
+                        intrinsics.distortion);
+}
+
+std::vector<std::optional<Eigen::Vector2d>> project(const Intrinsics& intrinsics,
+                                                    const BoardPose& pose,
+                                                    const std::span<const Eigen::Vector3d> points) {
+  if (points.empty()) {
+    return {};
+  }
+
+  const std::vector<cv::Point3d> opencvPoints = toPoints3d(points);
+  const std::vector<cv::Point2d> pixels = std::visit(
+      [&](const auto& distortion) {
+        return projectAll(distortion, opencvPoints, pose, cameraMatrix(intrinsics));
+      },
+      intrinsics.distortion);
+
+  cv::Matx33d R;
+  cv::Rodrigues(toVec3d(pose.rotation), R);
+
+  std::vector<std::optional<Eigen::Vector2d>> projections;
+
+  for (std::size_t i = 0; i < opencvPoints.size(); ++i) {
+    const double depth = R(2, 0) * opencvPoints[i].x + R(2, 1) * opencvPoints[i].y +
+                         R(2, 2) * opencvPoints[i].z + pose.translation.z();
+    if (depth <= 0) {
+      projections.emplace_back(std::nullopt);
+      continue;
+    }
+    projections.emplace_back(toVector2d(pixels[i]));
+  }
+
+  return projections;
+}
+
+ProjectionWithJacobian projectWithJacobian(const Intrinsics& intrinsics, const BoardPose& pose,
+                                           std::span<const Eigen::Vector3d> points) {
+  ProjectionWithJacobian projection;
+  projection.pixels = project(intrinsics, pose, points);
+  if (projection.pixels.empty()) {
+    projection.jacobian = Eigen::MatrixXd(0, intrinsicCount(intrinsics) + 6);
+    return projection;
+  }
+
+  const std::vector<cv::Point3d> opencvPoints = toPoints3d(points);
+  projection.jacobian = std::visit(
+      [&](const auto& distortion) {
+        cv::Mat jacobian;
+        projectAll(distortion, opencvPoints, pose, cameraMatrix(intrinsics), jacobian);
+        return reorder(distortion, toMatrixXd(jacobian));
+      },
+      intrinsics.distortion);
+
+  for (std::size_t i = 0; i < projection.pixels.size(); ++i) {
+    if (!projection.pixels[i]) {
+      projection.jacobian.middleRows(static_cast<Eigen::Index>(2 * i), 2).setZero();
+    }
+  }
+
+  return projection;
+}
+
+std::vector<std::optional<Eigen::Vector3d>> unproject(const Intrinsics& intrinsics,
+                                                      std::span<const Eigen::Vector2d> pixels) {
+  if (pixels.empty()) {
+    return {};
+  }
+
+  const std::vector<Eigen::Vector3d> directions = std::visit(
+      [&](const auto& distortion) {
+        std::vector<Eigen::Vector3d> result;
+        const std::vector<Eigen::Vector2d> unprojections =
+            unprojectAll(distortion, toPoints2d(pixels), cameraMatrix(intrinsics));
+        result.reserve(unprojections.size());
+        for (const auto& point : unprojections) {
+          result.emplace_back(point.x(), point.y(), 1.0);
+        }
+        return result;
+      },
+      intrinsics.distortion);
+
+  std::vector<std::optional<Eigen::Vector3d>> unprojections;
+  const std::vector<cv::Point2d> projected = std::visit(
+      [&](const auto& distortion) {
+        return projectAll(distortion, toPoints3d(directions), BoardPose{},
+                          cameraMatrix(intrinsics));
+      },
+      intrinsics.distortion);
+
+  for (std::size_t i = 0; i < projected.size(); ++i) {
+    if ((toVector2d(projected[i]) - pixels[i]).norm() <= kMaxRoundTripError) {
+      unprojections.emplace_back(directions[i]);
+    } else {
+      unprojections.emplace_back(std::nullopt);
+    }
+  }
+
+  return unprojections;
+}
+
+}  // namespace gompeilens

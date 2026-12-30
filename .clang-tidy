@@ -16,5 +16,5 @@ CheckOptions:
   - { key: readability-identifier-naming.FunctionCase, value: camelBack }
   - { key: readability-identifier-naming.PrivateMemberSuffix, value: _ }
 HeaderFilterRegex: 'include/gompeilens/.*'
-WarningsAsErrors: ''
+WarningsAsErrors: '*'
 ...

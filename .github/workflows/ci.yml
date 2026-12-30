@@ -1,4 +1,5 @@
-# Lint, then build and test on Ubuntu 26.04 (x86-64 and ARM) and Windows.
+# Lint, build and test on Ubuntu 26.04 (x86-64 and ARM) and Windows, and check
+# that the tests run every line, branch and condition.
 name: CI
 
 on:
@@ -28,10 +29,25 @@ jobs:
           find include src tests \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
       - name: gersemi (CMake format)
         run: gersemi --check --diff CMakeLists.txt cmake
+      - name: Code left out of coverage says why
+        run: python3 scripts/check_coverage.py --exclusions
+      - name: Links in the docs
+        run: python3 scripts/check_links.py
       - name: Workflows
         # Named files: the container has no git when checkout runs, so there is
         # no .git for actionlint to find the workflows by.
         run: actionlint .github/workflows/*.yml
+
+  tidy:
+    name: clang-tidy
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install toolchain (versions.json)
+        run: scripts/setup-ubuntu.sh --tidy
+      - name: clang-tidy
+        run: scripts/tidy.sh
 
   linux:
     name: linux (${{ matrix.preset }}, ${{ matrix.arch }})
@@ -55,6 +71,23 @@ jobs:
         run: cmake --build --preset ${{ matrix.preset }}
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+
+  coverage:
+    name: coverage
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install toolchain (versions.json)
+        run: scripts/setup-ubuntu.sh --coverage
+      - name: Run every test and check every line, branch and condition was run
+        run: scripts/coverage.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: build/linux-coverage/coverage
+          if-no-files-found: ignore
 
   windows:
     name: windows (${{ matrix.preset }})

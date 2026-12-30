@@ -1,6 +1,6 @@
 # Testing and CI
 
-> **Status:** the CI below is written, but hasn't run on GitHub because nothing has been pushed yet. The only test so far checks the version number. The rest is the plan, and each stage adds its own tests.
+> **Status:** the CI below is written, but hasn't run on GitHub because nothing has been pushed yet. The only tests so far cover the intrinsics and the version number. The rest is the plan, and each stage adds its own tests.
 
 ## Principles
 
@@ -17,16 +17,44 @@
 |---|---|
 | `lint` | `clang-format`, `gersemi` (CMake format) and `actionlint` |
 | `linux` | Build and test on x86-64 and 64-bit ARM ([D7](decisions/D7-arm-support.md)): debug, release, and debug with AddressSanitizer and UBSan |
+| `coverage` | `scripts/coverage.sh`: every test again, counting lines, branches and conditions. Fails if any weren't run ([Coverage](#coverage)) |
 | `windows` | Build and test with MSVC: debug and release |
 
 Compiler warnings are errors in every preset. Tool and dependency versions come from `versions.json`.
+
+## Coverage
+
+Every line, branch and condition in `include/` and `src/` must be run by a test. A `.cpp` file in `src/` that isn't built counts as missed.
+
+```bash
+sudo scripts/setup-ubuntu.sh --coverage   # once, on Ubuntu
+scripts/coverage.sh                       # runs every test, lists what was missed, fails if anything was
+```
+
+A branch is one way a decision can go. `if (a && b)` is one line but four branches: `a` true and false, `b` true and false. A missed one is printed as `file:line:column: never true`.
+
+A condition is one part of an `&&` or `||` decision. Tests must show that each one can change the result while the others stay the same (MC/DC). For `a && b` that takes three tests: both true, only `a` false, and only `b` false. A missed one is printed as `condition 2 never changes the result on its own`, counting from the left.
+
+The full report is `build/linux-coverage/coverage/html/index.html`.
+
+- **It's a floor, not the goal.** Code that ran isn't code that was checked: tests still have to assert what it does.
+- **It's measured with Clang,** which lists only the decisions in the source. GCC adds branches of its own that no test can reach.
+- **Leaving code out** needs a marker with the reason on the same line, and `lint` rejects one without. It's only for what a test can't make happen, or can't make happen reliably:
+  - `// LCOV_EXCL_LINE: <why>`, or `LCOV_EXCL_START: <why>` to `LCOV_EXCL_STOP`
+  - `// LCOV_EXCL_BR_LINE: <why>` leaves out only the line's branches and conditions
+  - A marker on a line of its own is about the next line. The decision directly above left-out code is left out with it.
+- **Clang can't count conditions** in a decision with another inside a call, like `a && f(b || c)`. The build only warns ("unsupported MC/DC boolean expression"), so give the inner part a name first.
+- **Not seen:** templates that nothing uses, and code only Windows builds. Windows capture (Stage 3) will need its own coverage job, as in GompeiField. The app and server (Stages 4 and 5) will need theirs too.
+
+## clang-tidy and links
+
+- **`scripts/tidy.sh`** runs `clang-tidy` on the library and tests, and any warning fails CI. Fix the code rather than turning a check off. If a warning really is wrong, use `// NOLINT(<check>): <why>` on that line.
+- **`scripts/check_links.py`** checks the relative links in the docs, headings included. `lint` runs it.
 
 ## CI to add
 
 | Job | When | What |
 |---|---|---|
-| Link check | Now | Relative links in the docs |
-| `clang-tidy` | Stage 0 | There's already a `.clang-tidy`, but CI doesn't run it |
 | Embedding | Stage 1 | A small project that adds GompeiLens with its own Eigen and OpenCV targets |
 | Flutter | Stage 4 | `dart format`, `flutter analyze`, `flutter test`, and app builds on both platforms, plus the web build in Stage 5 |
 | Packages | Stage 4 | Install and start the app on clean machines |
@@ -74,10 +102,7 @@ Before a release, on Windows and Ubuntu: calibrate a real camera with the app, u
 
 ## Merge rules
 
-- `lint`, `linux` and `windows` must pass.
+- `lint`, `linux`, `coverage` and `windows` must pass.
+- Every line, branch and condition of the library is run by a test, or says why it can't be ([Coverage](#coverage)).
 - New library code comes with the tests in its row above.
 - A flaky test is fixed or removed from the required set with an issue. It's never silently retried.
-
-## Open questions
-
-- GompeiField requires every line and branch to be run by a test. Should GompeiLens?

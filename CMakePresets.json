@@ -63,6 +63,16 @@
       }
     },
     {
+      "name": "linux-coverage",
+      "inherits": "linux-base",
+      "description": "Counts the lines, branches and conditions the tests run (scripts/coverage.sh runs it all).",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "GOMPEILENS_COVERAGE": "ON"
+      }
+    },
+    {
       "name": "windows-msvc-debug",
       "inherits": "windows-base",
       "cacheVariables": {
@@ -89,6 +99,10 @@
     {
       "name": "linux-asan",
       "configurePreset": "linux-asan"
+    },
+    {
+      "name": "linux-coverage",
+      "configurePreset": "linux-coverage"
     },
     {
       "name": "windows-msvc-debug",
@@ -128,6 +142,11 @@
         "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
         "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
       }
+    },
+    {
+      "name": "linux-coverage",
+      "inherits": "test-base",
+      "configurePreset": "linux-coverage"
     },
     {
       "name": "windows-msvc-debug",
