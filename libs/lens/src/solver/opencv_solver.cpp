@@ -1,4 +1,4 @@
-#include "gompeilens/solver/opencv_solver.hpp"
+#include "gompeicv/lens/solver/opencv_solver.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -7,11 +7,11 @@
 #include <variant>
 #include <vector>
 
-#include "gompeilens/lens/lens_model.hpp"
+#include "gompeicv/lens/lens_model.hpp"
 #include "opencv/opencv.hpp"
 #include "solver/degenerate.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 // The flags that let the fit change only the lens model's coefficients. They're for
@@ -154,4 +154,4 @@ std::variant<SolverSolution, SolverError> OpenCVSolver::solve(const SolverInput&
   return solution;
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

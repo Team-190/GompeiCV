@@ -1,10 +1,10 @@
-# GompeiLens
+# GompeiCV Lens
 
 **Camera capture, lens models and guided intrinsic calibration, built by FRC Team 190, Gompei and the H.E.R.D.**
 
 > **Status:** early. The lens models work: projection, its Jacobian and undistortion, for both models. There's no camera or calibration code yet.
 
-GompeiLens will work out a camera's intrinsics (focal lengths, image centre and lens distortion) from pictures of a ChArUco board. It's shared by GompeiField's Ground Truth, which tracks robots from cameras around the field, and GompeiVision, which tracks tags from cameras on the robot.
+GompeiCV Lens will work out a camera's intrinsics (focal lengths, image centre and lens distortion) from pictures of a ChArUco board. It's shared by GompeiField's Ground Truth, which tracks robots from cameras around the field, and GompeiVision, which tracks tags from cameras on the robot.
 
 ## What it will do
 
@@ -14,11 +14,11 @@ GompeiLens will work out a camera's intrinsics (focal lengths, image centre and 
 - **Camera capture,** for calibrating live and for other projects to use.
 - **A desktop app** (Flutter, Windows and Linux) that shows where to hold the board and saves the result, plus an optional server for a camera on another machine.
 
-It's one library, `gompeilens::gompeilens`, with no networking code. Calibration runs on saved pictures too, with no camera connected. The [roadmap](docs/ROADMAP.md) has the order things get built in.
+It's one library, `gompeicv::lens`, with no networking code. Calibration runs on saved pictures too, with no camera connected. The [roadmap](docs/ROADMAP.md) has the order things get built in.
 
 ## Build and use
 
-It's built with the rest of [GompeiCV](../../README.md#build). To use only this library from another project, add it with `SOURCE_SUBDIR libs/lens` and link `gompeilens::gompeilens` ([how](../../README.md#use-one-from-another-cmake-project)).
+It's built with the rest of [GompeiCV](../../README.md#build). To use only this library from another project, add it with `SOURCE_SUBDIR libs/lens` and link `gompeicv::lens` ([how](../../README.md#use-one-from-another-cmake-project)).
 
 ## Docs
 

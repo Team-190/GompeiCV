@@ -2,7 +2,7 @@
 
 > **Status:** design draft. None of these interfaces exist yet. Names and messages are proposals until the stage that builds them.
 
-How other code uses GompeiLens: from C++, from Dart, over a network, or by reading a saved calibration.
+How other code uses Lens: from C++, from Dart, over a network, or by reading a saved calibration.
 
 ## C++
 
@@ -18,7 +18,7 @@ Before 1.0 the C++ API can change in any version, so projects pin a commit.
 
 ## Saved calibrations
 
-A saved calibration needs: a format version, the camera id and what it's based on, the image size, the lens model **by name**, `fx`, `fy`, `cx`, `cy`, the distortion coefficients, RMS error, √EME, the covariance, the board used, the date and the GompeiLens version.
+A saved calibration needs: a format version, the camera id and what it's based on, the image size, the lens model **by name**, `fx`, `fy`, `cx`, `cy`, the distortion coefficients, RMS error, √EME, the covariance, the board used, the date and the Lens version.
 
 | Option | For | Against |
 |---|---|---|
@@ -61,7 +61,7 @@ A Flutter package with the calibration screen. It takes a connection, an abstrac
 | Used in | The session runs in | Connection |
 |---|---|---|
 | Desktop app | the app itself | C interface, through Dart FFI |
-| Desktop app or browser, camera elsewhere | the GompeiLens server | HTTP and WebSocket |
+| Desktop app or browser, camera elsewhere | the Lens server | HTTP and WebSocket |
 | GompeiField's dashboard | the Ground Truth tool | the GompeiField hub |
 
 FFI doesn't exist in a browser, so the package must not import it from the shared part, or the web build breaks.
@@ -93,11 +93,11 @@ The preview can be small and compressed. Pictures used for calibration are taken
 
 ## GompeiField
 
-Ground Truth plans a `calibrate-intrinsics` action, with results stored by camera serial number. GompeiLens would do that work. What has to change there:
+Ground Truth plans a `calibrate-intrinsics` action, with results stored by camera serial number. Lens would do that work. What has to change there:
 
-- Its `Intrinsics` struct holds only `fx`, `fy`, `cx` and `cy`, and `camera.cpp` projects and unprojects with no distortion. Both would move to GompeiLens' lens model.
-- The two repos pin OpenCV separately. GompeiLens uses GompeiField's targets when they exist, so the versions must stay compatible.
-- Each ceiling camera is attached to a Raspberry Pi 5 node, and the hub does the calibration. So pictures or corners come from Ground Truth's own node software, not from GompeiLens' capture. GompeiLens can run on the node too ([D7](decisions/D7-arm-support.md)), for example to undistort there.
+- Its `Intrinsics` struct holds only `fx`, `fy`, `cx` and `cy`, and `camera.cpp` projects and unprojects with no distortion. Both would move to the lens models here.
+- The two repos pin OpenCV separately. Lens uses GompeiField's targets when they exist, so the versions must stay compatible.
+- Each ceiling camera is attached to a Raspberry Pi 5 node, and the hub does the calibration. So pictures or corners come from Ground Truth's own node software, not from Lens' capture. Lens can run on the node too ([D7](decisions/D7-arm-support.md)), for example to undistort there.
 - **Conflict to settle:** the hub's dashboard is designed so that "tools ship no UI code", with panels declared in manifests. The calibration widget would be a built-in part of the dashboard, which needs a decision record in GompeiField.
 
 ## GompeiVision
@@ -106,7 +106,7 @@ It reads `camera_matrix` (9 numbers) and `distortion_coefficients` (any length) 
 
 - **OpenCV model:** works now. An export writes the matrix row by row and the coefficients in OpenCV's order.
 - **Fisheye: doesn't work, and fails silently.** Nothing says which model the numbers belong to, so four fisheye coefficients would be read as k1, k2, p1, p2. GompeiVision needs a model name next to them, and fisheye versions of its undistortion and pose steps. Until then the export must refuse a fisheye calibration.
-- **Splined ([Stage 6](stages/STAGE-6-splined-model.md)):** OpenCV has no such model, so the export must refuse it. GompeiVision could use one only through GompeiLens' own `unproject`. Otherwise, fit an OpenCV model to the same corners and export that.
+- **Splined ([Stage 6](stages/STAGE-6-splined-model.md)):** OpenCV has no such model, so the export must refuse it. GompeiVision could use one only through Lens' own `unproject`. Otherwise, fit an OpenCV model to the same corners and export that.
 - An empty coefficient list is ignored rather than clearing the old one, so an export always writes the full list, zeros included.
 
 ## Open questions

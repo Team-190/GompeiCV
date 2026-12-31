@@ -1,24 +1,24 @@
 #include <cstdio>
 #ifdef USE_LENS
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/version.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/version.hpp"
 #endif
-#ifdef USE_DETECT
-#include "gompeidetect/version.hpp"
+#ifdef USE_DETECTOR
+#include "gompeicv/detector/version.hpp"
 #endif
-#ifdef USE_SOLVE
-#include "gompeisolve/closed_form.hpp"
-#include "gompeisolve/version.hpp"
+#ifdef USE_SOLVER
+#include "gompeicv/solver/closed_form.hpp"
+#include "gompeicv/solver/version.hpp"
 #endif
 
 int main() {
 #ifdef USE_LENS
-  std::puts(gompeilens::version().data());
+  std::puts(gompeicv::lens::version().data());
 #endif
-#ifdef USE_DETECT
-  std::puts(gompeidetect::version().data());
+#ifdef USE_DETECTOR
+  std::puts(gompeicv::detector::version().data());
 #endif
-#ifdef USE_SOLVE
-  std::puts(gompeisolve::version().data());
+#ifdef USE_SOLVER
+  std::puts(gompeicv::solver::version().data());
 #endif
 }

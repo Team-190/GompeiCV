@@ -20,7 +20,7 @@ Calibrate a camera attached to another machine, from the app, a browser or Gompe
 3. **[app]** The remote connection, reconnecting and asking for a snapshot.
 4. **[app]** The web build, with no FFI in the shared code.
 5. Settle in GompeiField whether its dashboard includes the widget, with a decision record there.
-6. **[app]** The GompeiField connection through the hub, and Ground Truth's `calibrate-intrinsics` action using a GompeiLens session.
+6. **[app]** The GompeiField connection through the hub, and Ground Truth's `calibrate-intrinsics` action using a Lens session.
 7. Add a lens model name and fisheye support to GompeiVision, if wanted. Then let the export write fisheye.
 8. **[support]** Package the server separately from the app.
 

@@ -1,11 +1,11 @@
-#include "gompeilens/version.hpp"
+#include "gompeicv/lens/version.hpp"
 
 #include <gtest/gtest.h>
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
-TEST(Version, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEILENS_VERSION); }
+TEST(Version, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
 
 }  // namespace
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

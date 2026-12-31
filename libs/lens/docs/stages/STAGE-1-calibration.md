@@ -22,7 +22,7 @@ Give the library a folder's worth of board pictures and get back intrinsics, how
 4. **[library]** Our own solver, using the same information matrices. It can lock any parameter and take a weak prior, which the [splined model](STAGE-6-splined-model.md) needs later. Run the OpenCV solver's tests on it, and compare the two. Its prior on the distortion coefficients keeps the rational models from [breaking down inside the picture](../CALIBRATION.md#expected-mapping-error-eme). Use the same one in the uncertainty.
 5. **[library]** The board type and ChArUco detection, with a reason for each rejected picture.
 6. **[library]** Reject pictures that fit far worse than the rest, and list them in the result.
-7. **[support]** Link `opencv::objdetect` (already defined in `cmake/OpenCV.cmake`), and add a CI project that embeds GompeiLens with its own OpenCV targets.
+7. **[support]** Link `opencv::objdetect` (already defined in `cmake/OpenCV.cmake`), and add a CI project that embeds Lens with its own OpenCV targets.
 8. **[support]** The synthetic picture drawing, kept separate from the library's projection code.
 9. **[library]** Settle the [saved format](../INTEGRATION.md#saved-calibrations), then write saving, loading and the GompeiVision export, which refuses fisheye.
 10. Print and measure a board, and record a first set of pictures with a real camera.

@@ -8,9 +8,9 @@ Three C++ libraries that turn a camera's pictures into poses. They live together
 
 | Library | Turns | Into | Needs |
 |---|---|---|---|
-| [**GompeiDetect**](libs/detect/README.md) | An image | Tag corners and object boxes | Only the engines you turn on |
-| [**GompeiLens**](libs/lens/README.md) | Pixels | Directions, and back, with camera calibration | Eigen, OpenCV |
-| [**GompeiSolve**](libs/solve/README.md) | Corners, boxes, directions | Poses and uncertainty | GompeiLens |
+| [**Detector**](libs/detector/README.md) | An image | Tag corners and object boxes | Only the engines you turn on |
+| [**Lens**](libs/lens/README.md) | Pixels | Directions, and back, with camera calibration | Eigen, OpenCV |
+| [**Solver**](libs/solver/README.md) | Corners, boxes, directions | Poses and uncertainty | Lens |
 
 They're shared by GompeiField's Ground Truth, which tracks robots from cameras around the field, and GompeiVision, which tracks tags from cameras on the robot. For Team 190's Java robot library, see GompeiLib.
 
@@ -30,23 +30,24 @@ Point `SOURCE_SUBDIR` at the library's folder. Only that library is built, with 
 
 ```cmake
 include(FetchContent)
-FetchContent_Declare(gompeisolve
+FetchContent_Declare(gompeicv_solver
   URL <archive of a commit>
   URL_HASH SHA256=<its hash>
-  SOURCE_SUBDIR libs/solve)
-FetchContent_MakeAvailable(gompeisolve)
-target_link_libraries(my_target PRIVATE gompeisolve::frame)
+  SOURCE_SUBDIR libs/solver)
+FetchContent_MakeAvailable(gompeicv_solver)
+target_link_libraries(my_target PRIVATE gompeicv::solver)
 ```
 
-| Library | `SOURCE_SUBDIR` | Targets |
+| Library | `SOURCE_SUBDIR` | Target, and namespace |
 |---|---|---|
-| GompeiDetect | `libs/detect` | `gompeidetect::core` |
-| GompeiLens | `libs/lens` | `gompeilens::gompeilens` |
-| GompeiSolve | `libs/solve` | `gompeisolve::core`, `gompeisolve::frame` |
+| Detector | `libs/detector` | `gompeicv::detector` |
+| Lens | `libs/lens` | `gompeicv::lens` |
+| Solver | `libs/solver` | `gompeicv::solver`, or one part of it: `gompeicv::solver_core`, `gompeicv::solver_frame` |
 
+- **Headers** follow the namespace: `#include "gompeicv/lens/lens.hpp"`.
 - **For several, declare each with the same commit.** They're only tested together at the same one.
 - **Your project's Eigen and OpenCV are used** if it already defines `Eigen3::Eigen` or `opencv::calib3d`.
-- **To work on both at once,** configure with `-DFETCHCONTENT_SOURCE_DIR_GOMPEISOLVE=<path to this repo>`.
+- **To work on both at once,** configure with `-DFETCHCONTENT_SOURCE_DIR_GOMPEICV_SOLVER=<path to this repo>`.
 - **To put the right licences in your package,** see [Licensing](docs/LICENSING.md#in-your-project).
 
 ## Docs
@@ -61,4 +62,4 @@ Each library has its own, linked from its README. These cover all three:
 
 ## License
 
-[BSD 3-Clause](LICENSE). A program that includes GompeiDetect's optional NAPA engine has to be distributed under the GPL ([Licensing](docs/LICENSING.md#gpl-engines)).
+[BSD 3-Clause](LICENSE). A program that includes the detector's optional NAPA engine has to be distributed under the GPL ([Licensing](docs/LICENSING.md#gpl-engines)).

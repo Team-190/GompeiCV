@@ -5,13 +5,13 @@
 #include <span>
 #include <vector>
 
-#include "gompeilens/lens/intrinsics.hpp"
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/solver/solver.hpp"
+#include "gompeicv/lens/intrinsics.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/solver/solver.hpp"
 
 // Corners-only test data: what a camera with known intrinsics would see of a board,
 // so a fit can be compared with the true answer.
-namespace gompeilens {
+namespace gompeicv::lens {
 
 struct ImageSize {
   int width = 0;
@@ -42,4 +42,4 @@ void addNoise(std::vector<BoardView>& views, double sigma, std::uint32_t seed);
 // because a pose found later absorbs it (docs/CALIBRATION.md, expected mapping error).
 double mappingError(const Intrinsics& truth, const Intrinsics& estimate, ImageSize size);
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

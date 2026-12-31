@@ -4,7 +4,7 @@
 
 ## Decision
 
-Lens models, calibration, guided capture and camera capture are one CMake target, `gompeilens::gompeilens`. It has no networking code. Calibration takes images or corners and never calls capture.
+Lens models, calibration, guided capture and camera capture are one CMake target, `gompeicv::lens`. It has no networking code. Calibration takes images or corners and never calls capture.
 
 ## Why
 

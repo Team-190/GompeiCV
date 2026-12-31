@@ -3,11 +3,11 @@
 #include <Eigen/Core>
 #include <cstddef>
 
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/lens/lens_model.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/lens_model.hpp"
 #include "uncertainty/remainder.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 // The most a focal length may be uncertain by, as a fraction of itself, if each corner is
@@ -48,4 +48,4 @@ bool isDegenerate(const SolverInput& input, const SolverSolution& solution) {
   return false;
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

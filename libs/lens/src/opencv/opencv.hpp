@@ -6,11 +6,11 @@
 #include <variant>
 #include <vector>
 
-#include "gompeilens/lens/intrinsics.hpp"
+#include "gompeicv/lens/intrinsics.hpp"
 
 // Conversions between our types and OpenCV's. Not in include/, because the public
 // headers don't use OpenCV's types.
-namespace gompeilens {
+namespace gompeicv::lens {
 
 // When an iterative OpenCV function stops: after 100 steps, or once a step barely changes
 // anything.
@@ -31,4 +31,4 @@ std::vector<Eigen::Vector2d> toVector2d(const std::vector<cv::Point2d>& points);
 Eigen::Vector3d toVector3d(const cv::Point3d& point);
 Eigen::MatrixXd toMatrixXd(const cv::Mat& matrix);
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

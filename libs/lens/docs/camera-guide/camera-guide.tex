@@ -45,7 +45,7 @@
   \textbf{\textcolor{ink}{#1}}\hspace{0.6em}#2\smallskip}}\par\medskip}
 
 \title{\textbf{Cameras, from Light to Calibration}\\[4pt]
-  \large How a camera works, how GompeiLens calibrates one, and where research is now}
+  \large How a camera works, how GompeiCV calibrates one, and where research is now}
 \author{}
 \date{December 2026}
 
@@ -166,7 +166,7 @@ The unknown $z$ on the left is the lost distance from Section~\ref{sec:light}, s
 \keybox{Worked example}{A 1280-pixel-wide image with a $70^\circ$ horizontal field of view has $f_x = 640/\tan 35^\circ \approx 914\px$. One pixel is then about $0.063^\circ$, or 5.5\,mm sideways at a distance of 5\,m.}
 
 \subsection{Where exactly is a pixel?}
-Pixels have area, so someone has to decide which point of a pixel its coordinates name. GompeiLens follows OpenCV: whole numbers are pixel \emph{centres}. The centre of the top-left pixel is $(0,0)$, an image $w$ pixels wide covers $-0.5$ to $w-0.5$, and its middle is $(w-1)/2$. Mixing this up with a corner-based convention shifts everything by half a pixel, far more than the error we're aiming for.
+Pixels have area, so someone has to decide which point of a pixel its coordinates name. GompeiCV follows OpenCV: whole numbers are pixel \emph{centres}. The centre of the top-left pixel is $(0,0)$, an image $w$ pixels wide covers $-0.5$ to $w-0.5$, and its middle is $(w-1)/2$. Mixing this up with a corner-based convention shifts everything by half a pixel, far more than the error we're aiming for.
 
 \subsection{Where the board is}
 A calibration board has its own frame, with its corners at known places on the plane $Z=0$. A \emph{pose} takes board coordinates to camera coordinates with a rotation $R$ and a translation $\vect t$:
@@ -288,7 +288,7 @@ J_r(\vect r)=I-\frac{1-\cos\theta}{\theta^2}\skewm{\vect r}+\frac{\theta-\sin\th
 \end{equation}
 accounts for the curvature in Figure~\ref{fig:exp}~\cite{sola}.
 
-GompeiLens orders the columns the same way for both lens models: focal length, centre, distortion, rotation, translation. That splits $J$ into two solid blocks, $J_c$ for the camera and $J_e$ for the board pose, which Section~\ref{sec:uncertainty} uses directly.
+GompeiCV orders the columns the same way for both lens models: focal length, centre, distortion, rotation, translation. That splits $J$ into two solid blocks, $J_c$ for the camera and $J_e$ for the board pose, which Section~\ref{sec:uncertainty} uses directly.
 
 \keybox{Checking a Jacobian}{Nudge one parameter by a small $\pm h$, project both times, and compare $(\vect u_+-\vect u_-)/2h$ with the column. It's slow, but it doesn't share any algebra with the real thing, so it catches wrong signs and swapped columns.}
 
@@ -484,7 +484,7 @@ One detail matters a lot. Suppose two calibrations differ only as if the camera 
 \label{fig:implied}
 \end{figure}
 
-GompeiLens builds $H$ with the recipe of Equation~\eqref{eq:A}: use the grid instead of the board's corners, a small camera rotation instead of the board pose, and divide by $2N$ instead of $\sigma^2$. The paper doesn't spell out how the rotation enters $H$, so this is the project's own reading, and it needs checking against simulated calibrations.
+GompeiCV builds $H$ with the recipe of Equation~\eqref{eq:A}: use the grid instead of the board's corners, a small camera rotation instead of the board pose, and divide by $2N$ instead of $\sigma^2$. The paper doesn't spell out how the rotation enters $H$, so this is the project's own reading, and it needs checking against simulated calibrations.
 
 \keybox{The blind spot}{The covariance assumes that the model is right. Hagemann et al.\ found that on real cameras it \emph{underestimates} the uncertainty, and suggest a bootstrap: recalibrate on random resamples of the pictures and measure the scatter directly. A low EME means ``enough data'', not ``right model''.}
 
@@ -517,7 +517,7 @@ Suppose the board is held flat to the camera at distance $Z$. A corner appears a
 This gives the rules of thumb that every calibration guide repeats, now with reasons: get \textbf{close} (more pixels per corner spacing), \textbf{tilt} the board (separates focal length from distance), and \textbf{cover the edges} (where distortion shows).
 
 \subsection{Letting the maths choose}
-Equation~\eqref{eq:A} needs only the Jacobian, and the Jacobian needs only a pose. So we can work out what a picture \emph{would} teach us before taking it. After each picture, GompeiLens will:
+Equation~\eqref{eq:A} needs only the Jacobian, and the Jacobian needs only a pose. So we can work out what a picture \emph{would} teach us before taking it. After each picture, GompeiCV will:
 \begin{enumerate}
 \item refit with every accepted picture;
 \item go through a fixed list of candidate poses, with different positions, distances and tilts;
@@ -527,7 +527,7 @@ Equation~\eqref{eq:A} needs only the Jacobian, and the Jacobian needs only a pos
 \end{enumerate}
 This is \emph{greedy}: it picks the best next step, not the best set of twenty. It's cheap, because each candidate only involves small matrices.
 
-The idea comes from \emph{Calibration Wizard}~\cite{wizard}, which minimises $\tr\Sigma$ over all poses with a global optimiser. GompeiLens differs in two ways. It scores pixels rather than parameters, so it doesn't add focal lengths to distortion coefficients, and it searches a list, so it only suggests poses that a person can hold.
+The idea comes from \emph{Calibration Wizard}~\cite{wizard}, which minimises $\tr\Sigma$ over all poses with a global optimiser. GompeiCV differs in two ways. It scores pixels rather than parameters, so it doesn't add focal lengths to distortion coefficients, and it searches a list, so it only suggests poses that a person can hold.
 
 Rojtberg and Kuijper~\cite{rojtberg} take a third route (Figure~\ref{fig:rojtberg}). They find the parameter that's currently least certain, then generate a pose designed for it: a tilted board for the pinhole parameters, or a board over the most distorted region for the distortion coefficients. Their method avoids degenerate poses by construction, and they report needing 30\% fewer pictures than comparable tools.
 
@@ -625,7 +625,7 @@ People can often tell that a photo was taken with a wide lens, from bent walls a
 \end{itemize}
 Liao et al.~\cite{survey} survey the area. These methods shine when there's no access to the camera, as with photos from the internet. With the camera in hand and a board to show it, a target-based calibration is still the accurate choice.
 
-\subsection{What this means for GompeiLens}
+\subsection{What this means for GompeiCV}
 OpenCV's model for ordinary lenses and fisheye for very wide ones is a sound choice, not least because the software that reads the results expects them. The evidence above says to watch for one thing: a pattern in the leftover errors that no candidate model removes. That's the sign that a splined model would earn its keep. Until it appears, a flat board, a still camera and good coverage of the edges are likely to gain more than a cleverer formula.
 
 %======================================================================
@@ -647,7 +647,7 @@ Generic models & Sch\"ops et al.~\cite{schops}\\
 \end{tabularx}
 \end{center}
 
-\noindent For how GompeiLens itself is designed, see \texttt{LENS-MODELS.md} and \texttt{CALIBRATION.md} in the \texttt{docs} folder.
+\noindent For how GompeiCV itself is designed, see \texttt{LENS-MODELS.md} and \texttt{CALIBRATION.md} in the \texttt{docs} folder.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{zhang} Z.~Zhang. A flexible new technique for camera calibration. \emph{IEEE TPAMI} 22(11), 2000. \url{https://www-users.cse.umn.edu/~hspark/CSci5980/zhang.pdf}

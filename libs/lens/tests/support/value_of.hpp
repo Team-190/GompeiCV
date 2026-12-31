@@ -5,7 +5,7 @@
 #include <limits>
 #include <optional>
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
 // The vector inside, or a failed test and NaNs if there isn't one.
 template <typename Vector>
@@ -17,4 +17,4 @@ Vector valueOf(const std::optional<Vector>& vector) {
   return *vector;
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

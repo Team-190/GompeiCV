@@ -106,12 +106,12 @@ The other direction, pixel → viewing ray, has no closed form in either model, 
 
 | File | Holds |
 |---|---|
-| `include/gompeilens/lens/intrinsics.hpp` | The intrinsics and both distortion types |
-| `include/gompeilens/lens/lens.hpp` | Projection, Jacobian and undistortion, in Eigen types |
-| `include/gompeilens/lens/lens_model.hpp` | Which coefficients a fit can change |
-| `src/lens/lens.cpp` | The only file that looks at which model is in use |
+| `include/gompeicv/lens/intrinsics.hpp` | The intrinsics and both distortion types |
+| `include/gompeicv/lens/lens.hpp` | Projection, Jacobian and undistortion, in Eigen types |
+| `include/gompeicv/lens/lens_model.hpp` | Which coefficients a fit can change |
+| `src/lens.cpp` | The only file that looks at which model is in use |
 | `src/opencv/opencv.hpp`, `src/opencv/opencv.cpp` | Conversions between our types and OpenCV's, private to the library |
-| `tests/lens/lens_test.cpp`, `tests/lens/projection_test.cpp`, `tests/lens/jacobian_test.cpp`, `tests/lens/unprojection_test.cpp` | The tests in [Testing and CI](TESTING-AND-CI.md#unit-tests) |
+| `tests/lens_test.cpp`, `tests/projection_test.cpp`, `tests/jacobian_test.cpp`, `tests/unprojection_test.cpp` | The tests in [Testing and CI](TESTING-AND-CI.md#unit-tests) |
 
 ## Open questions
 

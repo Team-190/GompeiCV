@@ -1,9 +1,9 @@
 #include "uncertainty/view_information.hpp"
 
-#include "gompeilens/lens/lens_model.hpp"
+#include "gompeicv/lens/lens_model.hpp"
 #include "uncertainty/remainder.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
 Eigen::MatrixXd viewInformation(const Intrinsics& intrinsics, const BoardPose& pose,
                                 const std::span<const Eigen::Vector3d> points,
@@ -18,4 +18,4 @@ Eigen::MatrixXd viewInformation(const Intrinsics& intrinsics, const BoardPose& p
   return left.transpose() * left / variance;
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

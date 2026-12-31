@@ -1,6 +1,6 @@
 # Testing and CI
 
-What all three libraries share. What each one tests is in its own doc: [GompeiDetect](../libs/detect/docs/TESTING-AND-CI.md), [GompeiLens](../libs/lens/docs/TESTING-AND-CI.md) and [GompeiSolve](../libs/solve/docs/TESTING.md).
+What all three libraries share. What each one tests is in its own doc: [Detector](../libs/detector/docs/TESTING-AND-CI.md), [Lens](../libs/lens/docs/TESTING-AND-CI.md) and [Solver](../libs/solver/docs/TESTING.md).
 
 ## CI
 

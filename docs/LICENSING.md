@@ -1,6 +1,6 @@
 # Licensing
 
-Everything here is [BSD 3-Clause](../LICENSE). A program that uses it also has to include the notices of what it links. `cmake/Licenses.cmake` collects them, so nobody has to keep a list by hand.
+Everything here is [BSD 3-Clause](../LICENSE), except the figures in the [camera guide](../libs/lens/docs/camera-guide/camera-guide.pdf). Those are other people's, under the licences in its last section. A program that uses it also has to include the notices of what it links. `cmake/Licenses.cmake` collects them, so nobody has to keep a list by hand.
 
 ## In your project
 
@@ -40,7 +40,7 @@ gompeicv_declare_license(apriltag::apriltag SPDX BSD-2-Clause FILES third_party/
 
 ## GPL engines
 
-GompeiDetect's NAPA engine will be GPL-3.0-only, and off by default ([D5](../libs/detect/docs/decisions/D5-napa-is-optional.md)). Turning it on doesn't change the licence of anything here. It means the finished program has to be distributed under GPL-3.0, and `gompeicv_package_licenses` switches to that by itself, with a warning.
+The detector's NAPA engine will be GPL-3.0-only, and off by default ([D5](../libs/detector/docs/decisions/D5-napa-is-optional.md)). Turning it on doesn't change the licence of anything here. It means the finished program has to be distributed under GPL-3.0, and `gompeicv_package_licenses` switches to that by itself, with a warning.
 
 A GPL release also needs the **complete source for that exact build**: the program, these libraries, NAPA and the build scripts. GitHub's automatic source archive leaves out what CMake downloads. Nothing here collects it yet.
 

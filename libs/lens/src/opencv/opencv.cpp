@@ -2,7 +2,7 @@
 
 #include <opencv2/core/eigen.hpp>
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
 cv::TermCriteria stoppingCriteria() {
   return {cv::TermCriteria::COUNT + cv::TermCriteria::EPS, 100, 1e-12};
@@ -81,4 +81,4 @@ Eigen::MatrixXd toMatrixXd(const cv::Mat& matrix) {
   return result;
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens
