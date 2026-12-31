@@ -38,7 +38,10 @@ add_library(
   src/lens_model.cpp
   src/opencv.cpp
   src/opencv_solver.cpp
+  src/remainder.cpp
+  src/uncertainty.cpp
   src/version.cpp
+  src/view_information.cpp
 )
 add_library(gompeilens::gompeilens ALIAS gompeilens)
 target_include_directories(gompeilens PUBLIC include)
@@ -56,6 +59,7 @@ if(GOMPEILENS_TESTS)
     tests/lens_test.cpp
     tests/projection_test.cpp
     tests/solver_test.cpp
+    tests/uncertainty_test.cpp
     tests/unprojection_test.cpp
     tests/version_test.cpp
   )

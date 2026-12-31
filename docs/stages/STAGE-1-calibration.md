@@ -1,6 +1,6 @@
 # Stage 1: calibration from saved pictures
 
-> **Status:** in progress: the corners-only test data, the solver interface and the OpenCV solver are written; the information per picture, the covariance and EME are next. Design: [Calibration](../CALIBRATION.md).
+> **Status:** in progress: the corners-only test data, the solver interface, the OpenCV solver, and the covariance and EME are written; our own solver is next. Design: [Calibration](../CALIBRATION.md).
 
 ## Goal
 
@@ -18,8 +18,8 @@ Give the library a folder's worth of board pictures and get back intrinsics, how
 
 1. ✅ **[library]** Corners-only test data: project a board with known intrinsics and add noise. The fit can then be written before detection.
 2. ✅ **[library]** The [solver interface](../CALIBRATION.md#the-fit), then the OpenCV solver behind it.
-3. **[library]** The information per picture, the covariance and EME. Check EME against many simulated calibrations.
-4. **[library]** Our own solver, using the same information matrices. It can lock any parameter and take a weak prior, which the [splined model](STAGE-6-splined-model.md) needs later. Run the OpenCV solver's tests on it, and compare the two.
+3. ✅ **[library]** The information per picture, the covariance and EME. Check EME against many simulated calibrations.
+4. **[library]** Our own solver, using the same information matrices. It can lock any parameter and take a weak prior, which the [splined model](STAGE-6-splined-model.md) needs later. Run the OpenCV solver's tests on it, and compare the two. Its prior on the distortion coefficients keeps the rational models from [breaking down inside the picture](../CALIBRATION.md#expected-mapping-error-eme). Use the same one in the uncertainty.
 5. **[library]** The board type and ChArUco detection, with a reason for each rejected picture.
 6. **[library]** Reject pictures that fit far worse than the rest, and list them in the result.
 7. **[support]** Link `opencv::objdetect` (already defined in `cmake/OpenCV.cmake`), and add a CI project that embeds GompeiLens with its own OpenCV targets.

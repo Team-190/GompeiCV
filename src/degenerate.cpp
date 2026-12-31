@@ -1,10 +1,11 @@
 #include "degenerate.hpp"
 
-#include <Eigen/Dense>
+#include <Eigen/Core>
 #include <cstddef>
 
 #include "gompeilens/lens.hpp"
 #include "lens_model.hpp"
+#include "remainder.hpp"
 
 namespace gompeilens {
 namespace {
@@ -13,13 +14,6 @@ namespace {
 // a pixel off. With noise up to half a pixel, the test cameras give 0.12 or less from 3 or
 // more tilted pictures, and 0.5 or more from face-on ones.
 constexpr double kMaxFocalLengthUncertainty = 0.3;
-
-// What's left of the columns after taking away all that the other columns can make.
-Eigen::MatrixXd remainder(const Eigen::MatrixXd& columns, const Eigen::MatrixXd& others) {
-  // The columns' sizes are far apart, so without this some would be taken for zero.
-  const Eigen::MatrixXd scaled = others.colwise().normalized();
-  return columns - scaled * scaled.colPivHouseholderQr().solve(columns);
-}
 
 }  // namespace
 

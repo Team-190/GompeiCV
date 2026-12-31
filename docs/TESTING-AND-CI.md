@@ -72,7 +72,7 @@ The full report is `build/linux-coverage/coverage/html/index.html`.
 | Splined model (Stage 6) | Zero control values give a stereographic projection; moving one control value changes only nearby pixels; smooth across cell edges; fits a simulated lens the other models can't; OpenCV's solver refuses it |
 | Detection | Generated boards: full, partly covered, legacy pattern, wrong board, blank image |
 | Fit | The same tests for both solvers, which must also agree with each other. Recovers known intrinsics without noise, then within limits with noise; both models; too few or all face-on pictures are reported, not returned as good |
-| Uncertainty | EME against the average true error of many simulated calibrations; more pictures never raise it, at fixed noise and intrinsics |
+| Uncertainty | EME against the average true error of many simulated calibrations; nothing is returned if the lens model breaks down inside the picture; more pictures never raise it, at fixed noise and intrinsics |
 | Guidance | Skips poses that are behind the camera, outside the image or folded back; gives the same answer every time; beats random poses on average |
 | Model choice | Picks the simple model for simple data and the bigger one when it's needed; picks fisheye for fisheye data |
 | Session | Every state change; a rejected picture keeps the last result; removing a picture; commands from several threads |

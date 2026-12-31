@@ -1,6 +1,6 @@
 # Calibration
 
-> **Status:** design draft, no code yet. Fitting is [Stage 1](stages/STAGE-1-calibration.md); guided capture and model choice are [Stage 2](stages/STAGE-2-guided-capture.md). Every number marked "estimate" has to be measured before we rely on it.
+> **Status:** in progress: the fit with OpenCV's solvers and the uncertainty are written, the rest is a design draft. Fitting is [Stage 1](stages/STAGE-1-calibration.md); guided capture and model choice are [Stage 2](stages/STAGE-2-guided-capture.md). Every number marked "estimate" has to be measured before we rely on it.
 
 Calibration finds a camera's [intrinsics](LENS-MODELS.md#intrinsics) from pictures of a flat ChArUco board. It takes images or already detected corners, and doesn't care where they came from.
 
@@ -89,9 +89,23 @@ A covariance over focal lengths and distortion coefficients is hard to read, sin
 EME = trace(L⁻¹ H)
 ```
 
-`H` is the formula for `A` again, on an even grid of `N` pixels, with a small camera rotation in place of the board pose and divided by `2N` instead of `σ²`. The rotation is there because a small error that acts like turning the camera gets absorbed when the camera's pose is found later.
+`H` is the formula for `A` again, on an even grid of `N` pixels, with a small camera rotation in place of the board pose and divided by `N` instead of `σ²`. The rotation is there because a small error that acts like turning the camera gets absorbed when the camera's pose is found later.
 
-EME is in squared pixels, so show its square root.
+EME is in squared pixels, so show its square root. Dividing by `N` makes that the distance a pixel is expected to be off by. `2N` would give the error along one axis, which is √2 smaller.
+
+**Checked in simulation**, with 0.2 px of noise and 20 pictures unless it says otherwise. The number is √EME divided by the true RMS error, so 1 is perfect:
+
+| Model | √EME ÷ true error |
+|---|---|
+| Radial, 2 terms | 0.98 |
+| Fisheye | 1.01 |
+| Rational, with or without thin prism and tilt | 1.00 to 1.09, for two lenses |
+
+The rational numbers come from a scratch fitter that reaches the same answers as OpenCV's, because OpenCV's takes seconds per fit. The tests repeat the check with OpenCV's solver and 8 pictures.
+
+**The rational models can break down inside the picture.** They divide by `1 + k4 r² + k5 r⁴ + k6 r⁶`, and a fit can put a zero of that in the picture and still match every corner, usually past the last corner the board reached. Pixels near it are wrong by any amount, and EME there can be far too high, far too low or negative. So there's no EME, and no covariance, if the denominator drops below 0.3 anywhere in the picture, or if some of the picture's pixels have no direction. That's common: with 20 pictures it was about 25% of the fits for a lens that needs the rational model, and about 65% for one that doesn't. Reaching the picture's corners with the board, or using a simpler model, avoids it.
+
+**The prior's standard deviations** are 1 for each distortion coefficient, and the picture's width for `fx`, `fy`, `cx` and `cy`. The EME assumes the fit had the same prior, which OpenCV's solver can't take. Our own solver can. With a standard deviation of 0.3 in both the fit and the EME, only 0 to 8% of the rational fits broke down, and √EME was within 5% of the true error for the rest.
 
 **Source:** [Hagemann et al., 2021](https://arxiv.org/abs/2107.13484), which defines the mapping error as a minimum over that rotation and gives `EME = trace(Σ^½ H Σ^½)`, the same as `trace(ΣH)`. It doesn't say how the rotation enters `H`. Removing it with the same formula as the board pose is our reading, so a test has to check EME against simulated calibrations.
 

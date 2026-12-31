@@ -1,5 +1,6 @@
 #include "gompeilens/lens.hpp"
 
+#include <algorithm>
 #include <opencv2/calib3d.hpp>
 #include <optional>
 #include <span>
@@ -7,6 +8,7 @@
 #include <vector>
 
 #include "gompeilens/intrinsics.hpp"
+#include "lens_reach.hpp"
 #include "opencv.hpp"
 
 namespace gompeilens {
@@ -79,6 +81,35 @@ std::vector<Eigen::Vector2d> unprojectAll(const FisheyeDistortion& distortion,
                                distortion.distortionCoefficients(), cv::noArray(), cv::noArray(),
                                stoppingCriteria());
   return toVector2d(unprojections);
+}
+
+// The smallest that OpenCVDistortion's denominator may be. Simulated fits below this had
+// expected errors far from their true ones (docs/CALIBRATION.md).
+constexpr double kMinDenominator = 0.3;
+constexpr int kDenominatorSteps = 200;
+
+bool reachesAll(const OpenCVDistortion& distortion,
+                const std::span<const std::optional<Eigen::Vector3d>> directions) {
+  double maxSquaredRadius = 0.0;
+  for (const auto& direction : directions) {
+    if (!direction.has_value()) {
+      return false;
+    }
+    maxSquaredRadius = std::max(maxSquaredRadius, direction->head<2>().squaredNorm());
+  }
+  for (int step = 1; step <= kDenominatorSteps; ++step) {
+    const double r2 = maxSquaredRadius * step / kDenominatorSteps;
+    const double denominator = 1 + r2 * (distortion.k4 + r2 * (distortion.k5 + r2 * distortion.k6));
+    if (denominator < kMinDenominator) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool reachesAll(const FisheyeDistortion& /*distortion*/,
+                const std::span<const std::optional<Eigen::Vector3d>> /*directions*/) {
+  return true;
 }
 
 }  // namespace
@@ -174,6 +205,12 @@ std::vector<std::optional<Eigen::Vector3d>> unproject(const Intrinsics& intrinsi
   }
 
   return unprojections;
+}
+
+bool reachesWholePicture(const Intrinsics& intrinsics,
+                         const std::span<const std::optional<Eigen::Vector3d>> directions) {
+  return std::visit([&](const auto& distortion) { return reachesAll(distortion, directions); },
+                    intrinsics.distortion);
 }
 
 }  // namespace gompeilens
