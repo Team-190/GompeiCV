@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fails unless the tests ran every line, branch and condition of the library (docs/TESTING-AND-CI.md).
+"""Fails unless the tests ran every line, branch and condition of the libraries (docs/TESTING-AND-CI.md).
 
 scripts/coverage.sh makes the reports and calls this. CI's lint job runs it
 with --exclusions, which needs no reports: it only checks that everything left
@@ -17,8 +17,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# The library. A .cpp file here that isn't in the reports counts as untested.
-LIBRARY = ("include/", "src/")
+# The libraries. A .cpp file here that isn't in the reports counts as untested.
+LIBRARY = tuple(
+    f"{library.relative_to(ROOT).as_posix()}/{part}/"
+    for library in sorted((ROOT / "libs").iterdir())
+    for part in ("include", "src")
+)
 
 # A marker, then why: "// LCOV_EXCL_LINE: only fails when the disk is full"
 MARKER = re.compile(r"LCOV_EXCL_(?:LINE|START|BR_LINE)(?P<why>.*)")
@@ -50,7 +54,7 @@ class Counted:
 
 
 def library_file(filename: str) -> str | None:
-    """The path from the repo's root, or None if it isn't part of the library."""
+    """The path from the repo's root, or None if it isn't part of a library."""
     try:
         name = Path(filename).resolve().relative_to(ROOT).as_posix()
     except ValueError:
@@ -139,7 +143,7 @@ def ranges(numbers: list[int]) -> str:
 
 def check_reports(files: dict[str, Counted]) -> list[str]:
     failures = []
-    for path in sorted((ROOT / "src").rglob("*.cpp")):
+    for path in sorted((ROOT / "libs").glob("*/src/**/*.cpp")):
         name = path.relative_to(ROOT).as_posix()
         if name not in files:
             failures.append(f"{name}: not in the reports, so no test runs it (is it in CMakeLists.txt?)")
@@ -162,7 +166,7 @@ def check_reports(files: dict[str, Counted]) -> list[str]:
             if not shown and counted.lines.get(number, True):
                 print(f"  {name}:{number}:{column}: condition {which} never changes the result on its own")
     if not any(counted.lines for counted in files.values()):
-        failures.append("the reports have no lines of the library in them")
+        failures.append("the reports have no lines of the libraries in them")
     return failures
 
 

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Checks (and where possible installs) the GompeiLens build toolchain on
+    Checks (and where possible installs) the GompeiCV build toolchain on
     Windows, at the versions pinned in versions.json.
 
 .DESCRIPTION

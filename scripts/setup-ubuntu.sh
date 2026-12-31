@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the GompeiLens build and lint toolchain on Ubuntu 26.04, at the
+# Installs the GompeiCV build and lint toolchain on Ubuntu 26.04, at the
 # versions pinned in versions.json. Used by CI and by developers who aren't
 # on NixOS. Needs root (run with sudo, or as root in a container).
 #
