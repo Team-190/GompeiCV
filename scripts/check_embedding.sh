@@ -65,9 +65,9 @@ start() {
 }
 
 start lens embed lens lens "$@"
-start detect embed detect detect "$@"
-start solve embed solve solve "$@"
-start detect-solve embed detect-solve "detect;solve" "$@"
+start detector embed detector detector "$@"
+start solver embed solver solver "$@"
+start detector-solver embed detector-solver "detector;solver" "$@"
 start licenses-permissive package permissive app "BSD 3-Clause License"
 start licenses-gpl package gpl app-gpl "GNU GENERAL PUBLIC LICENSE"
 start licenses-undeclared refused undeclared "extra: no gompeicv_declare_license()"

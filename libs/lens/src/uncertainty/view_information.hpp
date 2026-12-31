@@ -3,10 +3,10 @@
 #include <Eigen/Core>
 #include <span>
 
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/solver/solver.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/solver/solver.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
 // What one picture says about the parameters the fit can change, once its unknown board pose
 // is accounted for: A in docs/CALIBRATION.md. Pictures' information adds up. variance is the
@@ -15,4 +15,4 @@ Eigen::MatrixXd viewInformation(const Intrinsics& intrinsics, const BoardPose& p
                                 std::span<const Eigen::Vector3d> points, LensModel lensModel,
                                 double variance);
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

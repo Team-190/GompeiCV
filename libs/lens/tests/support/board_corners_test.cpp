@@ -8,13 +8,13 @@
 #include <cstddef>
 #include <vector>
 
-#include "gompeilens/lens/intrinsics.hpp"
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/solver/solver.hpp"
+#include "gompeicv/lens/intrinsics.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/solver/solver.hpp"
 #include "support/value_of.hpp"
 
 // The fit tests are only as good as their data, so this checks the data.
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 constexpr ImageSize kSize{.width = 1280, .height = 800};
@@ -129,4 +129,4 @@ TEST(MappingError, TakesOutTheRotation) {
 }
 
 }  // namespace
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

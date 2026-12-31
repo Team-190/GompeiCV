@@ -8,9 +8,9 @@ Project points and get the Jacobian for both lens models through one interface, 
 
 ## Deliverables
 
-- `include/gompeilens/lens/intrinsics.hpp`
-- `include/gompeilens/lens/lens.hpp`, `src/lens/lens.cpp`
-- `tests/lens/lens_test.cpp`, `tests/lens/projection_test.cpp`, `tests/lens/jacobian_test.cpp`, `tests/lens/unprojection_test.cpp`
+- `include/gompeicv/lens/intrinsics.hpp`
+- `include/gompeicv/lens/lens.hpp`, `src/lens.cpp`
+- `tests/lens_test.cpp`, `tests/projection_test.cpp`, `tests/jacobian_test.cpp`, `tests/unprojection_test.cpp`
 
 ## Tasks
 

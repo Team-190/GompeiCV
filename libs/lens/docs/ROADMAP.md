@@ -43,7 +43,7 @@ Build files, scripts and CI are shared, at the top of the repo.
 ```
 libs/lens/
 ├── README.md
-├── include/gompeilens/    # public headers: lens/, solver/, uncertainty/
+├── include/gompeicv/lens/    # public headers, with solver/ and uncertainty/
 ├── src/                   # library, in the same folders, with capture backends per platform (Stage 3)
 ├── tests/                 # tests, in the same folders. support/ has the helpers, and the synthetic board drawing (Stage 1)
 ├── schemas/               # saved calibration format (Stage 1)
@@ -55,4 +55,4 @@ libs/lens/
 └── docs/
 ```
 
-`include/gompeilens/`, `src/` and `tests/` mirror each other: `src/lens/lens.cpp` has its header in `include/gompeilens/lens/` and its tests in `tests/lens/`. Headers that only the library uses stay in `src/`, next to their code. Every include gives the path from `include/`, `src/` or `tests/`.
+`include/gompeicv/lens/`, `src/` and `tests/` mirror each other: `src/lens.cpp` has its header in `include/gompeicv/lens/` and its tests in `tests/`. Headers that only the library uses stay in `src/`, next to their code. Every include gives the path from `include/`, `src/` or `tests/`.

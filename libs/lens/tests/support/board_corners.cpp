@@ -12,7 +12,7 @@
 
 #include "support/value_of.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 bool isInside(const Eigen::Vector2d& pixel, const ImageSize size) {
@@ -148,4 +148,4 @@ double mappingError(const Intrinsics& truth, const Intrinsics& estimate, const I
   return std::sqrt(errors.squaredNorm() / static_cast<double>(count));
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

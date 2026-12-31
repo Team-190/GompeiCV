@@ -1,4 +1,4 @@
-#include "gompeilens/uncertainty/uncertainty.hpp"
+#include "gompeicv/lens/uncertainty/uncertainty.hpp"
 
 #include <Eigen/Cholesky>
 #include <Eigen/Core>
@@ -7,13 +7,13 @@
 #include <optional>
 #include <vector>
 
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/lens/lens_model.hpp"
-#include "lens/lens_reach.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/lens_model.hpp"
+#include "lens_reach.hpp"
 #include "uncertainty/remainder.hpp"
 #include "uncertainty/view_information.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 constexpr Eigen::Index kCameraMatrixParameterCount = 4;  // fx, fy, cx, cy
@@ -124,4 +124,4 @@ std::optional<Uncertainty> uncertainty(const SolverInput& input, const SolverSol
       .expectedMappingError = factored.solve(*sensitivity).trace()};
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

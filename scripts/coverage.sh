@@ -29,8 +29,8 @@ mkdir -p "$out"
 ctest --preset linux-coverage
 
 llvm-profdata merge -sparse "$build"/profiles/*.profraw -o "$build/all.profdata"
-what=("-instr-profile=$build/all.profdata" "$build/libs/lens/gompeilens_tests"
-  -object "$build/libs/detect/gompeidetect_tests" -object "$build/libs/solve/gompeisolve_tests")
+what=("-instr-profile=$build/all.profdata" "$build/libs/lens/gompeicv_lens_tests"
+  -object "$build/libs/detector/gompeicv_detector_tests" -object "$build/libs/solver/gompeicv_solver_tests")
 llvm-cov export -format=lcov "${what[@]}" >"$out/lines.info"
 llvm-cov export -skip-functions "${what[@]}" >"$out/branches.json"
 llvm-cov show -format=html "-output-dir=$out/html" -show-branches=count -show-mcdc -show-instantiations=false \

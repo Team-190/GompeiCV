@@ -2,7 +2,7 @@
 
 #include <Eigen/QR>
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
 Eigen::MatrixXd remainder(const Eigen::MatrixXd& columns, const Eigen::MatrixXd& others) {
   // The columns' sizes are far apart, so without this some would be taken for zero.
@@ -10,4 +10,4 @@ Eigen::MatrixXd remainder(const Eigen::MatrixXd& columns, const Eigen::MatrixXd&
   return columns - scaled * scaled.colPivHouseholderQr().solve(columns);
 }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

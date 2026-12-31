@@ -1,6 +1,6 @@
 # D1: Three libraries in one repo, apart from GompeiVision
 
-**Status:** accepted, 2026-12-31
+**Status:** accepted, 2026-12-31. The libraries have been renamed since ([D3](D3-names.md))
 
 ## Decision
 

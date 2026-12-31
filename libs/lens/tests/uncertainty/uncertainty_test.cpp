@@ -1,4 +1,4 @@
-#include "gompeilens/uncertainty/uncertainty.hpp"
+#include "gompeicv/lens/uncertainty/uncertainty.hpp"
 
 #include <gtest/gtest.h>
 
@@ -13,13 +13,13 @@
 #include <variant>
 #include <vector>
 
-#include "gompeilens/lens/intrinsics.hpp"
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/solver/opencv_solver.hpp"
-#include "gompeilens/solver/solver.hpp"
+#include "gompeicv/lens/intrinsics.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/solver/opencv_solver.hpp"
+#include "gompeicv/lens/solver/solver.hpp"
 #include "support/board_corners.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 constexpr ImageSize kSize{.width = 1280, .height = 800};
@@ -319,4 +319,4 @@ INSTANTIATE_TEST_SUITE_P(
     [](const testing::TestParamInfo<Simulation>& simulation) { return simulation.param.name; });
 
 }  // namespace
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

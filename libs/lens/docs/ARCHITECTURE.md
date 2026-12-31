@@ -1,4 +1,4 @@
-# GompeiLens architecture
+# GompeiCV Lens architecture
 
 > **Status:** design draft. Only the library's build, tests and CI exist.
 
@@ -18,9 +18,9 @@
      ┌──────────────┼──────────────────┐
   Dart FFI     HTTP/WebSocket     GompeiField hub
      │              │                  │
- C interface   GompeiLens server   Ground Truth tool
+ C interface   Lens server   Ground Truth tool
      └──────────────┼──────────────────┘
-            gompeilens::gompeilens
+            gompeicv::lens
    session ─▶ detection ─▶ fit ─▶ guidance, model choice
       ▲                     └──▶ lens models
    capture (optional source of images)
@@ -38,7 +38,7 @@
 
 ## The library
 
-Everything in C++ except the server is in one target, `gompeilens::gompeilens`, with no networking code ([D1](decisions/D1-one-library.md)).
+Everything in C++ except the server is in one target, `gompeicv::lens`, with no networking code ([D1](decisions/D1-one-library.md)).
 
 Rules that keep it easy to test and embed:
 

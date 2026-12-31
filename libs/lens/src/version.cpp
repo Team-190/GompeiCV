@@ -1,7 +1,7 @@
-#include "gompeilens/version.hpp"
+#include "gompeicv/lens/version.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 
-std::string_view version() { return GOMPEILENS_VERSION; }
+std::string_view version() { return GOMPEICV_VERSION; }
 
-}  // namespace gompeilens
+}  // namespace gompeicv::lens

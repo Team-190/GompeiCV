@@ -12,5 +12,5 @@ project(
 include(cmake/GompeiCV.cmake)
 
 add_subdirectory(libs/lens)
-add_subdirectory(libs/detect)
-add_subdirectory(libs/solve)
+add_subdirectory(libs/detector)
+add_subdirectory(libs/solver)

@@ -1,4 +1,4 @@
-#include "gompeilens/solver/solver.hpp"
+#include "gompeicv/lens/solver/solver.hpp"
 
 #include <gtest/gtest.h>
 
@@ -13,13 +13,13 @@
 #include <variant>
 #include <vector>
 
-#include "gompeilens/lens/intrinsics.hpp"
-#include "gompeilens/lens/lens.hpp"
-#include "gompeilens/solver/opencv_solver.hpp"
+#include "gompeicv/lens/intrinsics.hpp"
+#include "gompeicv/lens/lens.hpp"
+#include "gompeicv/lens/solver/opencv_solver.hpp"
 #include "support/board_corners.hpp"
 #include "support/value_of.hpp"
 
-namespace gompeilens {
+namespace gompeicv::lens {
 namespace {
 
 constexpr ImageSize kSize{.width = 1280, .height = 800};
@@ -435,4 +435,4 @@ TYPED_TEST(SolverTest, ThreeTiltedViewsAreNotDegenerate) {
 }
 
 }  // namespace
-}  // namespace gompeilens
+}  // namespace gompeicv::lens
