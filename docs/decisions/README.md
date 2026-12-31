@@ -11,5 +11,6 @@ One short file per decision: what we decided, why, and what we didn't pick. When
 | [D5](D5-jacobian-order.md) | Jacobian columns: intrinsics first | Accepted 2026-12-28 |
 | [D6](D6-solver-interface.md) | One solver interface, for OpenCV's solvers and our own | Accepted 2026-12-28 |
 | [D7](D7-arm-support.md) | x86-64 and 64-bit ARM Linux | Accepted 2026-12-28 |
+| [D8](D8-splined-lens-model.md) | A splined lens model, fitted by our own solver | Accepted 2026-12-31 |
 
 Questions still open are listed in the [roadmap](../ROADMAP.md#open-questions-by-stage).

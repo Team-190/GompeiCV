@@ -1,6 +1,6 @@
 # Stage 0: lens models
 
-> **Status:** in progress: projection, its Jacobian and undistortion work for both models; the first CI run on GitHub is left. Design: [Lens models](../LENS-MODELS.md).
+> **Status:** done, 2026-12-30. Design: [Lens models](../LENS-MODELS.md).
 
 ## Goal
 
@@ -22,7 +22,7 @@ Project points and get the Jacobian for both lens models through one interface, 
 6. ✅ **[library]** Add the fisheye model, dropping the skew column, and run the same tests on it.
 7. ✅ **[library]** Undistortion for both, projecting back to check that it converged.
 8. ✅ **[support]** Add the new files to `CMakeLists.txt`, and add `clang-tidy` and a docs link check to CI.
-9. ✅ **[support]** 64-bit ARM Linux in `versions.json`, `cmake/OpenCV.cmake` and CI (the CI jobs haven't run on GitHub yet).
+9. ✅ **[support]** 64-bit ARM Linux in `versions.json`, `cmake/OpenCV.cmake` and CI.
 
 ## Tests that must exist
 
@@ -33,4 +33,4 @@ The intrinsics and lens rows in [Testing and CI](../TESTING-AND-CI.md#unit-tests
 - [x] Every Jacobian column matches a numerical derivative, for both models.
 - [x] Points behind the camera never return a pixel.
 - [x] No file except `lens.cpp` checks which model is in use.
-- [ ] Tests pass on Ubuntu (x86-64 and ARM) and Windows in CI.
+- [x] Tests pass on Ubuntu (x86-64 and ARM) and Windows in CI.

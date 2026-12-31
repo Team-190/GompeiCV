@@ -1,6 +1,6 @@
 # Testing and CI
 
-> **Status:** the CI below is written, but hasn't run on GitHub because nothing has been pushed yet. The only tests so far cover the intrinsics and the version number. The rest is the plan, and each stage adds its own tests.
+> **Status:** the CI below runs on GitHub. The lens models, the OpenCV solver and the version number are tested. The rest is the plan, and each stage adds its own tests.
 
 ## Principles
 
@@ -49,6 +49,7 @@ The full report is `build/linux-coverage/coverage/html/index.html`.
 ## clang-tidy and links
 
 - **`scripts/tidy.sh`** runs `clang-tidy` on the library and tests, and any warning fails CI. Fix the code rather than turning a check off. If a warning really is wrong, use `// NOLINT(<check>): <why>` on that line.
+  - It checks names too: types and enum values are `CamelCase`, variables, parameters, members and functions are `camelBack`, and class and global constants are `kCamelCase`. It accepts all capitals as `CamelCase`, so it misses names like `DIDNOTCONVERGE`.
 - **`scripts/check_links.py`** checks the relative links in the docs, headings included. `lint` runs it.
 
 ## CI to add
@@ -68,6 +69,7 @@ The full report is `build/linux-coverage/coverage/html/index.html`.
 | Lens: projection | Both models against hand-worked points and against OpenCV; the image centre; a point on the axis; points behind and exactly beside the camera return nothing |
 | Lens: Jacobian | Every column against a numerical derivative, for both models, with every coefficient non-zero |
 | Lens: undistortion | Pixel → ray → pixel comes back, including near the corners; a pixel that can't converge is reported |
+| Splined model (Stage 6) | Zero control values give a stereographic projection; moving one control value changes only nearby pixels; smooth across cell edges; fits a simulated lens the other models can't; OpenCV's solver refuses it |
 | Detection | Generated boards: full, partly covered, legacy pattern, wrong board, blank image |
 | Fit | The same tests for both solvers, which must also agree with each other. Recovers known intrinsics without noise, then within limits with noise; both models; too few or all face-on pictures are reported, not returned as good |
 | Uncertainty | EME against the average true error of many simulated calibrations; more pictures never raise it, at fixed noise and intrinsics |

@@ -48,6 +48,31 @@ x' = (θd / r) a      y' = (θd / r) b
 - OpenCV also has a skew value. We keep it at zero and don't expose it.
 - It starts from `x/z`, so it can't describe a point 90° or more off the axis. Lenses seeing 180° or more aren't supported.
 
+### Splined (planned)
+
+> Not written yet. Built in [Stage 6](stages/STAGE-6-splined-model.md); why is in [D8](decisions/D8-splined-lens-model.md).
+
+It starts from an ideal stereographic projection and adds a correction read off two smooth surfaces. For a point `p = (x, y, z)` in the camera's frame:
+
+```
+u = 2 (x, y) / (|p| + z)
+pixel = (fx (ux + Δux(u)) + cx,  fy (uy + Δuy(u)) + cy)
+```
+
+- This `u` is the same as [mrcal's](https://mrcal.secretsauce.net/lensmodels.html) `2 tan(θ/2)` along `(x, y)`, but has no special case on the axis.
+- `Δux` and `Δuy` are cubic B-spline surfaces, each with `Nx × Ny` evenly spaced control values. The coefficients are those `2 Nx Ny` values.
+- A point uses only the 4 × 4 control values around it on each surface, so 32 in all. Its other control value columns in the Jacobian are zero.
+
+**Grid.** A cubic needs one control value past each edge, so `Nx × Ny` gives `(Nx − 3) × (Ny − 3)` usable cells. The horizontal field of view sets the spacing, and the cells are square in `u`:
+
+```
+spacing = 4 tan(fov_x / 4) / (Nx − 3)
+```
+
+`Ny` has to be large enough to cover the image's height. For 1280 × 800, `Nx = 16` gives 13 cells across, which needs at least 8.1 down, so `Ny = 12`. That's 384 control values, and is the starting guess. The spacing and edges here are our own choice: mrcal's documentation doesn't give its formula, so the two sets of values aren't interchangeable.
+
+The formula could go past 90° off the axis, but `project` and `unproject` can't, so the limit is the same as for fisheye.
+
 ## Projection
 
 Input: intrinsics, a board pose and 3D points. Output for each point: a pixel, or nothing if the point isn't in front of the camera, and optionally the Jacobian.
@@ -89,4 +114,5 @@ The other direction, pixel → viewing ray, has no closed form in either model, 
 
 ## Open questions
 
+- What the splined model does outside its grid. mrcal carries on with the nearest cell's surface, which keeps the fit smooth but isn't reliable there.
 - How to detect that a point is past where the distortion folds back: a largest valid angle per calibration, or checking that the mapping still grows outward?

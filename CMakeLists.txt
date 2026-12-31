@@ -31,7 +31,15 @@ if(GOMPEILENS_TESTS)
   enable_testing()
 endif()
 
-add_library(gompeilens src/lens.cpp src/opencv.cpp src/version.cpp)
+add_library(
+  gompeilens
+  src/degenerate.cpp
+  src/lens.cpp
+  src/lens_model.cpp
+  src/opencv.cpp
+  src/opencv_solver.cpp
+  src/version.cpp
+)
 add_library(gompeilens::gompeilens ALIAS gompeilens)
 target_include_directories(gompeilens PUBLIC include)
 target_compile_definitions(gompeilens PRIVATE GOMPEILENS_VERSION="${PROJECT_VERSION}")
@@ -42,9 +50,12 @@ gompeilens_target_defaults(gompeilens)
 if(GOMPEILENS_TESTS)
   add_executable(
     gompeilens_tests
+    tests/board_corners.cpp
+    tests/board_corners_test.cpp
     tests/jacobian_test.cpp
     tests/lens_test.cpp
     tests/projection_test.cpp
+    tests/solver_test.cpp
     tests/unprojection_test.cpp
     tests/version_test.cpp
   )

@@ -39,10 +39,25 @@ There's one solver interface with two implementations ([D6](decisions/D6-solver-
 | **OpenCV's solvers** (`cv::calibrateCamera`, `cv::fisheye::calibrate`) | Written and widely used | Two interfaces, no robust loss, and no full covariance |
 | **Our own** (Levenberg–Marquardt on our Jacobian) | One path for both models, robust loss, covariance directly | More to write and prove |
 
-- **In:** the corners of each picture, the image size, the lens model, which coefficients are free, and optionally a starting guess.
+Only our own can fit the [splined model](#fitting-the-splined-model).
+
+- **In:** the corners of each picture, the image size, the lens model (one row of the [model choice table](#model-choice), which sets the free coefficients), and optionally a starting guess.
 - **Out:** the intrinsics and one board pose per picture, or a reason it failed.
 
 The interface has only what both can do. Errors, covariance and EME are computed afterwards from our Jacobian, by the same code for either solver, so their results can be compared directly. OpenCV's is written first, and our own is then tested against it. A robust loss is an option of our own solver, not of the interface.
+
+### Fitting the splined model
+
+Planned for [Stage 6](stages/STAGE-6-splined-model.md), in our own solver only ([D8](decisions/D8-splined-lens-model.md)). Two steps, as [mrcal](https://mrcal.secretsauce.net/splined-models.html) does it:
+
+1. Keep every control value at zero, and fit `fx`, `fy`, `cx`, `cy` and the board poses.
+2. Lock `fx`, `fy`, `cx` and `cy`, then fit the control values and the poses. The correction can do nearly everything those four can, so leaving them all free has no single answer.
+
+The second step also pulls the correction weakly towards zero. Without that, control values with no corners near them could be anything, and the fit couldn't be solved. mrcal pulls harder on the part of the correction that goes around the axis than on the part that points away from it, because otherwise the fit can roll the camera and twist the correction to cancel it.
+
+**That pull isn't information from the pictures.** Where there are no corners it's all there is, so it must not make √EME look good there.
+
+**Grid size.** A finer grid follows the lens more closely, but shares the same corners among more values, so noise grows. Use the coarsest grid that leaves no pattern in the errors. A dense matrix should be enough at the sizes below.
 
 ### Result
 
@@ -121,6 +136,7 @@ More coefficients always fit the calibration pictures better, even when they onl
 | Rational + thin prism | the above, s1–s4 |
 | Full | all 14, with tilt |
 | Fisheye | its own k1–k4 |
+| Splined, from Stage 6 | control values on a 10 × 8, 16 × 12 or 24 × 17 grid (first guess) |
 
 Fisheye isn't an extension of the others, but it has few coefficients, so ranking by count still works. If every model has a clear pattern left in its errors, say so instead of quietly picking the least bad one.
 
@@ -145,3 +161,4 @@ Proposed: stop suggesting when √EME is below the target **and** the model choi
 - Which solver is the default once both exist? Decide from the accuracy tests.
 - Which candidate poses, and how many?
 - The size of the prior, and of the grid for `H`.
+- For the splined model: which grid sizes, how many pictures each needs, and how strong the pull towards zero is.

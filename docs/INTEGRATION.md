@@ -106,6 +106,7 @@ It reads `camera_matrix` (9 numbers) and `distortion_coefficients` (any length) 
 
 - **OpenCV model:** works now. An export writes the matrix row by row and the coefficients in OpenCV's order.
 - **Fisheye: doesn't work, and fails silently.** Nothing says which model the numbers belong to, so four fisheye coefficients would be read as k1, k2, p1, p2. GompeiVision needs a model name next to them, and fisheye versions of its undistortion and pose steps. Until then the export must refuse a fisheye calibration.
+- **Splined ([Stage 6](stages/STAGE-6-splined-model.md)):** OpenCV has no such model, so the export must refuse it. GompeiVision could use one only through GompeiLens' own `unproject`. Otherwise, fit an OpenCV model to the same corners and export that.
 - An empty coefficient list is ignored rather than clearing the old one, so an export always writes the full list, zeros included.
 
 ## Open questions

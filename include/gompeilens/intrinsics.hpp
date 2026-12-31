@@ -32,6 +32,26 @@ struct OpenCVDistortion {
   [[nodiscard]] std::vector<double> distortionCoefficients() const {
     return {k1, k2, p1, p2, k3, k4, k5, k6, s1, s2, s3, s4, tauX, tauY};
   }
+  // The reverse. Missing coefficients are zero.
+  [[nodiscard]] static OpenCVDistortion fromCoefficients(std::vector<double> coefficients) {
+    coefficients.resize(kCoefficientCount);
+    OpenCVDistortion distortion;
+    distortion.k1 = coefficients[0];
+    distortion.k2 = coefficients[1];
+    distortion.p1 = coefficients[2];
+    distortion.p2 = coefficients[3];
+    distortion.k3 = coefficients[4];
+    distortion.k4 = coefficients[5];
+    distortion.k5 = coefficients[6];
+    distortion.k6 = coefficients[7];
+    distortion.s1 = coefficients[8];
+    distortion.s2 = coefficients[9];
+    distortion.s3 = coefficients[10];
+    distortion.s4 = coefficients[11];
+    distortion.tauX = coefficients[12];
+    distortion.tauY = coefficients[13];
+    return distortion;
+  }
 };
 
 // Fisheye distortion coefficients. They multiply powers of the angle from the lens
@@ -44,6 +64,16 @@ struct FisheyeDistortion {
   double k4 = 0.0;
   bool operator==(const FisheyeDistortion& other) const = default;
   [[nodiscard]] std::vector<double> distortionCoefficients() const { return {k1, k2, k3, k4}; }
+  // The reverse. Missing coefficients are zero.
+  [[nodiscard]] static FisheyeDistortion fromCoefficients(std::vector<double> coefficients) {
+    coefficients.resize(kCoefficientCount);
+    FisheyeDistortion distortion;
+    distortion.k1 = coefficients[0];
+    distortion.k2 = coefficients[1];
+    distortion.k3 = coefficients[2];
+    distortion.k4 = coefficients[3];
+    return distortion;
+  }
 };
 
 // Focal lengths and image center, in pixels, and the lens distortion. (0, 0) is

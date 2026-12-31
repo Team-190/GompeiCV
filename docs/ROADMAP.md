@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Status:** the build, tests and CI are set up. Stage 0 is next. A stage is done when its exit criteria are met **and** its tests run in CI.
+> **Status:** Stage 0 is done. Stage 1 is in progress. A stage is done when its exit criteria are met **and** its tests run in CI.
 
 | Stage | Name | Builds | Depends on |
 |---|---|---|---|
@@ -10,10 +10,13 @@
 | [3](stages/STAGE-3-capture.md) | Camera capture | Camera interface, Linux and Windows backends, playback | none, but its session test needs Stage 2 |
 | [4](stages/STAGE-4-app.md) | Desktop app | C interface, calibration widget, app, packages | Stages 2 and 3 |
 | [5](stages/STAGE-5-server.md) | Server and GompeiField | Server, browser use, GompeiField dashboard connection | Stage 4 |
+| [6](stages/STAGE-6-splined-model.md) | Splined lens model | A model for lenses no formula fits, and its fit | Stages 1 and 2 |
 
 Ground Truth can use the lens models after Stage 0 and calibrate from pictures after Stage 1, without waiting for the app.
 
 Capture comes after guided capture because the guidance can be built and tested against a simulated camera, and capture is the part that differs most between platforms. It can be done earlier, or alongside Stages 1 and 2.
+
+The splined model is last in the list, but can be done any time after Stage 2. It needs our own solver, and model choice to say when it's worth using.
 
 ## Who does what
 

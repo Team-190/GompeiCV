@@ -2,7 +2,7 @@
 
 **Camera capture, lens models and guided intrinsic calibration, built by FRC Team 190, Gompei and the H.E.R.D.**
 
-> **Status:** just started. The build, tests and CI are set up; there's no camera or calibration code yet.
+> **Status:** early. The lens models work: projection, its Jacobian and undistortion, for both models. There's no camera or calibration code yet.
 
 GompeiLens will work out a camera's intrinsics (focal lengths, image centre and lens distortion) from pictures of a ChArUco board. It's shared by GompeiField's Ground Truth, which tracks robots from cameras around the field, and GompeiVision, which tracks tags from cameras on the robot.
 
@@ -48,7 +48,7 @@ If your project already defines `Eigen3::Eigen` or `opencv::calib3d`, GompeiLens
 | [Integration](docs/INTEGRATION.md) | C++, C and server interfaces, saved calibrations, GompeiField and GompeiVision |
 | [Testing and CI](docs/TESTING-AND-CI.md) | Tests for each part, accuracy checks and CI |
 | [Roadmap](docs/ROADMAP.md) | Stages, open questions, and a link to each stage's doc |
-| [Decisions](docs/decisions/README.md) | Settled design decisions (D1–D7) |
+| [Decisions](docs/decisions/README.md) | Settled design decisions (D1–D8) |
 | [Design plan](docs/DESIGN-PLAN.md) | The plan these docs were written from |
 
 ## License
