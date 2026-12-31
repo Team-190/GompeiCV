@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs every test and checks that they run every line, branch and condition
-# (MC/DC) of the library, counted by Clang. The rule, and how to leave out a line that can't
-# be tested, are in docs/TESTING-AND-CI.md. Linux only.
+# (MC/DC) of the libraries, counted by Clang. The rule, and how to leave out a
+# line that can't be tested, are in docs/TESTING-AND-CI.md. Linux only.
 #
 #   sudo scripts/setup-ubuntu.sh --coverage   # once, on Ubuntu
 #   scripts/coverage.sh                       # more arguments go to cmake's configure
@@ -29,7 +29,8 @@ mkdir -p "$out"
 ctest --preset linux-coverage
 
 llvm-profdata merge -sparse "$build"/profiles/*.profraw -o "$build/all.profdata"
-what=("-instr-profile=$build/all.profdata" "$build/gompeilens_tests")
+what=("-instr-profile=$build/all.profdata" "$build/libs/lens/gompeilens_tests"
+  -object "$build/libs/detect/gompeidetect_tests" -object "$build/libs/solve/gompeisolve_tests")
 llvm-cov export -format=lcov "${what[@]}" >"$out/lines.info"
 llvm-cov export -skip-functions "${what[@]}" >"$out/branches.json"
 llvm-cov show -format=html "-output-dir=$out/html" -show-branches=count -show-mcdc -show-instantiations=false \

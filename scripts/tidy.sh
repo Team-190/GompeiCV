@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs clang-tidy on the library and its tests, with the checks in .clang-tidy.
+# Runs clang-tidy on the libraries and their tests, with the checks in .clang-tidy.
 # Any warning is a failure. Linux only.
 #
 #   sudo scripts/setup-ubuntu.sh --tidy   # once, on Ubuntu
@@ -17,6 +17,6 @@ command -v clang-tidy >/dev/null || { echo "no clang-tidy: run scripts/setup-ubu
 cmake --preset linux-debug >/dev/null
 
 # One file per process, on every core. xargs fails if any of them does.
-find src tests -name '*.cpp' -print0 \
+find libs -name '*.cpp' -print0 \
   | xargs -0 -n 1 -P "$(nproc)" clang-tidy -p build/linux-debug --quiet
 echo "clang-tidy: ok"

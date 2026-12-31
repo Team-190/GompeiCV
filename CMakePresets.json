@@ -13,7 +13,7 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "GOMPEILENS_WERROR": "ON"
+        "GOMPEICV_WERROR": "ON"
       }
     },
     {
@@ -59,7 +59,7 @@
       "inherits": "linux-base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "GOMPEILENS_SANITIZE": "ON"
+        "GOMPEICV_SANITIZE": "ON"
       }
     },
     {
@@ -69,7 +69,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_CXX_COMPILER": "clang++",
-        "GOMPEILENS_COVERAGE": "ON"
+        "GOMPEICV_COVERAGE": "ON"
       }
     },
     {

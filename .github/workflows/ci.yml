@@ -26,9 +26,9 @@ jobs:
         run: scripts/setup-ubuntu.sh --lint
       - name: clang-format
         run: |
-          find include src tests \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+          find libs tests \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
       - name: gersemi (CMake format)
-        run: gersemi --check --diff CMakeLists.txt cmake
+        run: gersemi --check --diff CMakeLists.txt cmake libs/*/CMakeLists.txt tests
       - name: Code left out of coverage says why
         run: python3 scripts/check_coverage.py --exclusions
       - name: Links in the docs
@@ -71,6 +71,17 @@ jobs:
         run: cmake --build --preset ${{ matrix.preset }}
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+
+  embedding:
+    name: embedding
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install toolchain (versions.json)
+        run: scripts/setup-ubuntu.sh
+      - name: Use each library alone from another project, and check the licences
+        run: scripts/check_embedding.sh
 
   coverage:
     name: coverage
