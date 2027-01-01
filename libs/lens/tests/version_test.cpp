@@ -5,7 +5,7 @@
 namespace gompeicv::lens {
 namespace {
 
-TEST(Version, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
+TEST(LensVersion, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
 
 }  // namespace
 }  // namespace gompeicv::lens

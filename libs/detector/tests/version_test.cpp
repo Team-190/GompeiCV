@@ -5,7 +5,7 @@
 namespace gompeicv::detector {
 namespace {
 
-TEST(Version, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
+TEST(DetectorVersion, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
 
 }  // namespace
 }  // namespace gompeicv::detector

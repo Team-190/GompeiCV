@@ -5,7 +5,7 @@
 namespace gompeicv::solver {
 namespace {
 
-TEST(Version, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
+TEST(SolverVersion, IsTheProjectVersion) { EXPECT_EQ(version(), GOMPEICV_VERSION); }
 
 }  // namespace
 }  // namespace gompeicv::solver

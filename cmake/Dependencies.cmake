@@ -23,6 +23,10 @@ macro(gompeicv_need _gcv_name)
   if("${_gcv_name}" STREQUAL "eigen")
     if(NOT TARGET Eigen3::Eigen)
       _gcv_declare(eigen)
+      # Pinned release: otherwise Eigen reports itself as "-dev" plus the
+      # commit of the top-level project's repository.
+      set(EIGEN_PRERELEASE_VERSION "")
+      set(EIGEN_BUILD_VERSION "")
       FetchContent_MakeAvailable(eigen)
       gompeicv_declare_license(
         Eigen3::Eigen
