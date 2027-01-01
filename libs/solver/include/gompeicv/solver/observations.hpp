@@ -8,7 +8,7 @@
 #include "gompeicv/lens/intrinsics.hpp"
 
 // What a solver is given. Units are metres, radians, seconds and pixels. Every 6x6
-// covariance is in the order x, y, z, roll, pitch, yaw (docs/RESULTS.md, covariance).
+// covariance is in the order x, y, z, roll, pitch, yaw.
 namespace gompeicv::solver {
 
 // A tag seen in one image.

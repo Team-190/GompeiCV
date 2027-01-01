@@ -12,8 +12,7 @@ include(../../cmake/GompeiCV.cmake)
 gompeicv_need(lens)
 gompeicv_need(opencv)
 
-# One target per part, so a project links only what it uses. The rest come with
-# their stages (docs/ARCHITECTURE.md#targets).
+# One target per part, so a project links only what it uses.
 add_library(gompeicv_solver_core src/core/frames.cpp src/core/result.cpp src/core/version.cpp)
 add_library(gompeicv::solver_core ALIAS gompeicv_solver_core)
 target_include_directories(gompeicv_solver_core PUBLIC include)

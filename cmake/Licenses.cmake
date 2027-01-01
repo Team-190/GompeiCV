@@ -7,7 +7,7 @@
 # private and indirect ones. Configuring fails if one has no declared licence, or a licence
 # that isn't listed in it. Call it after the program's last
 # target_link_libraries and before include(CPack). RESULT gives the licence, and
-# <var>_FILE its text. See docs/LICENSING.md.
+# <var>_FILE its text.
 #
 # It can't see libraries that are loaded at run time or that a prebuilt library
 # uses internally (FFmpeg inside OpenCV, for example). Name those with ALSO.

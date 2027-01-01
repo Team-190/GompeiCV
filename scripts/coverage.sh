@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs every test and checks that they run every line, branch and condition
-# (MC/DC) of the libraries, counted by Clang. The rule, and how to leave out a
-# line that can't be tested, are in docs/TESTING-AND-CI.md. Linux only.
+# (MC/DC) of the libraries, counted by Clang. To leave out a
+# line that can't be tested, mark it "LCOV_EXCL_LINE: <why>". Linux only.
 #
 #   sudo scripts/setup-ubuntu.sh --coverage   # once, on Ubuntu
 #   scripts/coverage.sh                       # more arguments go to cmake's configure

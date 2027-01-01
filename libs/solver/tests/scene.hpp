@@ -12,7 +12,7 @@
 // chose, so a solver's answer can be compared with the true one.
 //
 // This must not include anything from gompeicv/solver/. If it shared the library's frame
-// conversions, a mistake in them would cancel itself out (docs/TESTING.md, principle 4).
+// conversions, a mistake in them would cancel itself out.
 namespace gompeicv::solver::scene {
 
 // Where something is, in WPILib's convention: x forward, y left and z up, in metres.

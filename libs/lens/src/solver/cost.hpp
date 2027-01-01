@@ -21,8 +21,8 @@ std::optional<Eigen::VectorXd> cornerErrors(
 // pixels, and the prior that pulls the distortion coefficients towards zero. Infinite if
 // cornerErrors has nothing for one of the pictures. The solution needs a pose for each.
 //
-// priorWeight is what a coefficient of 1 costs: the corner noise's variance over the prior's
-// (docs/stages/STAGE-1-calibration.md, the maths). Zero turns the prior off.
+// priorWeight is what a coefficient of 1 costs: the corner noise's variance over the prior's.
+// Zero turns the prior off.
 double cost(const SolverInput& input, const SolverSolution& solution, double priorWeight);
 
 }  // namespace gompeicv::lens

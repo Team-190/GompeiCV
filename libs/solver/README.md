@@ -27,19 +27,6 @@ It doesn't combine solves with odometry (WPILib's pose estimator does), map fiel
 
 It's built with the rest of [GompeiCV](../../README.md#build). To use only this library from another project, add it with `SOURCE_SUBDIR libs/solver` and link `gompeicv::solver` ([how](../../README.md#use-one-from-another-cmake-project)). Lens comes with it.
 
-## Docs
-
-| Doc | Covers |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Scope, targets, conventions, inputs, threads and failures |
-| [Solvers](docs/SOLVERS.md) | Every single-frame, multi-camera and object solver, and when to use each |
-| [Results](docs/RESULTS.md) | What a solve returns, and how uncertainty is worked out |
-| [Integration](docs/INTEGRATION.md) | What GompeiField, GompeiVision and GompeiLib each need to change |
-| [Testing and benchmark](docs/TESTING.md) | Tests every solver must pass, and how solvers are compared |
-| [Roadmap](docs/ROADMAP.md) | Stages, open questions, and a link to each stage's doc |
-| [Solver survey](docs/SOLVER-SURVEY.md) | What PhotonVision, 6328, Limelight, TagSLAM and our own code do, with sources |
-| [Decisions](docs/decisions/README.md) | Design decisions (D1–D8) |
-
 ## License
 
-[BSD 3-Clause](../../LICENSE). PhotonVision's constrained solver is GPL, so ours is written from scratch ([D6](docs/decisions/D6-no-gpl-code.md)).
+[BSD 3-Clause](../../LICENSE). PhotonVision's constrained solver is GPL, so ours is written from scratch.

@@ -21,7 +21,7 @@ constexpr Eigen::Index kPoseParameterCount = 6;
 constexpr Eigen::Index kRotationParameterCount = 3;
 
 // The prior's standard deviation for a distortion coefficient. In simulation, larger ones made
-// the rational models' expected error too high (docs/CALIBRATION.md).
+// the rational models' expected error too high.
 constexpr double kCoefficientDeviation = 1.0;
 
 // The pixels the expected mapping error is averaged over.
@@ -62,8 +62,7 @@ Eigen::MatrixXd priorInformation(const Eigen::Index freeParameters, const int wi
 }
 
 // How much an error in each free parameter moves the picture's pixels, less what turning the
-// camera could undo: H in docs/CALIBRATION.md. Nothing if
-// the lens model breaks down inside the picture.
+// camera could undo. Nothing if the lens model breaks down inside the picture.
 std::optional<Eigen::MatrixXd> pixelSensitivity(const Intrinsics& intrinsics,
                                                 const Eigen::Index freeParameters, const int width,
                                                 const int height) {

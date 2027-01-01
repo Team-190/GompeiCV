@@ -48,18 +48,8 @@ target_link_libraries(my_target PRIVATE gompeicv::solver)
 - **For several, declare each with the same commit.** They're only tested together at the same one.
 - **Your project's Eigen and OpenCV are used** if it already defines `Eigen3::Eigen` or `opencv::calib3d`.
 - **To work on both at once,** configure with `-DFETCHCONTENT_SOURCE_DIR_GOMPEICV_SOLVER=<path to this repo>`.
-- **To put the right licences in your package,** see [Licensing](docs/LICENSING.md#in-your-project).
-
-## Docs
-
-Each library has its own, linked from its README. These cover all three:
-
-| Doc | Covers |
-|---|---|
-| [Testing and CI](docs/TESTING-AND-CI.md) | CI, coverage, clang-tidy and the scripts |
-| [Licensing](docs/LICENSING.md) | Our licence, dependencies' licences, and GPL engines |
-| [Decisions](docs/decisions/README.md) | Decisions about the repo |
+- **To put the right licences in your package,** call `gompeicv_package_licenses` after the program's last `target_link_libraries`. [`cmake/Licenses.cmake`](cmake/Licenses.cmake) explains how.
 
 ## License
 
-[BSD 3-Clause](LICENSE). A program that includes the detector's optional NAPA engine has to be distributed under the GPL ([Licensing](docs/LICENSING.md#gpl-engines)).
+[BSD 3-Clause](LICENSE). A program that includes the detector's optional NAPA engine has to be distributed under the GPL.

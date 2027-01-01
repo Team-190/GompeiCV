@@ -9,8 +9,7 @@
 #include "gompeicv/solver/tag_map.hpp"
 #include "scene.hpp"
 
-// Generated scenes as the library's own types, and the situations every solver is tried in
-// (docs/TESTING.md).
+// Generated scenes as the library's own types, and the situations every solver is tried in.
 namespace gompeicv::solver {
 
 Eigen::Isometry3d isometry(const scene::Pose& pose);

@@ -57,7 +57,7 @@ FisheyeDistortion fullFisheye() {
   return d;
 }
 
-// The models written out from docs/LENS-MODELS.md, so a wrong coefficient order in
+// The models written out by hand, so a wrong coefficient order in
 // lens.cpp can't also be here. The point is in the camera's frame.
 Eigen::Vector2d expected(const Intrinsics& in, const OpenCVDistortion& d,
                          const Eigen::Vector3d& point) {

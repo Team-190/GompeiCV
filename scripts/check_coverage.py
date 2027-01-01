@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fails unless the tests ran every line, branch and condition of the libraries (docs/TESTING-AND-CI.md).
+"""Fails unless the tests ran every line, branch and condition of the libraries.
 
 scripts/coverage.sh makes the reports and calls this. CI's lint job runs it
 with --exclusions, which needs no reports: it only checks that everything left

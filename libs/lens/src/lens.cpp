@@ -84,7 +84,7 @@ std::vector<Eigen::Vector2d> unprojectAll(const FisheyeDistortion& distortion,
 }
 
 // The smallest that OpenCVDistortion's denominator may be. Simulated fits below this had
-// expected errors far from their true ones (docs/CALIBRATION.md).
+// expected errors far from their true ones.
 constexpr double kMinDenominator = 0.3;
 constexpr int kDenominatorSteps = 200;
 

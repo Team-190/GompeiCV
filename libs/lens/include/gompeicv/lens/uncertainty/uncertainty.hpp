@@ -7,7 +7,7 @@
 namespace gompeicv::lens {
 
 // How far a solution can be trusted. It assumes the lens model is the right one, and only
-// measures what the corners' noise does to it (docs/CALIBRATION.md, uncertainty).
+// measures what the corners' noise does to it.
 struct Uncertainty {
   // The standard deviation of the corners' noise in x and in y, in pixels.
   double cornerNoise = 0.0;

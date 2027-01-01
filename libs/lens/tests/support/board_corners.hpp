@@ -39,7 +39,7 @@ void addNoise(std::vector<BoardView>& views, double sigma, std::uint32_t seed);
 
 // How far apart two cameras put the same directions, in pixels: RMS over a grid that covers
 // the picture. The rotation between the cameras that makes it smallest is taken out first,
-// because a pose found later absorbs it (docs/CALIBRATION.md, expected mapping error).
+// because a pose found later absorbs it.
 double mappingError(const Intrinsics& truth, const Intrinsics& estimate, ImageSize size);
 
 }  // namespace gompeicv::lens

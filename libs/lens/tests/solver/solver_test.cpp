@@ -113,7 +113,7 @@ void expectNoFit(const std::variant<SolverSolution, SolverError>& result) {
   EXPECT_TRUE(*error == SolverError::DidNotConverge || *error == SolverError::DegenerateViews);
 }
 
-// Every solver has to pass the same tests (docs/decisions/D6-solver-interface.md).
+// Every solver has to pass the same tests.
 template <typename SolverType>
 class SolverTest : public testing::Test {
  protected:
@@ -169,7 +169,7 @@ TYPED_TEST(SolverTest, FitsNoisyCornersBetterThanTheTrueCamera) {
   }
 }
 
-// The target in docs/CALIBRATION.md, as the RMS over several sets of noise because one set
+// Within 0.3 px of the true camera, as the RMS over several sets of noise because one set
 // varies a lot. Models bigger than these need more than 20 pictures to reach it.
 TYPED_TEST(SolverTest, MeetsTheAccuracyTargetWithNoise) {
   constexpr int kSeeds = 5;

@@ -13,7 +13,7 @@ struct MappedTag {
   double size = 0.0;
   // How well the tag is placed, if that's known. The order is x, y, z, roll, pitch, yaw, in
   // metres and radians: position along the field's axes, then a small rotation about them.
-  // GTSAM's order and axes are different (docs/RESULTS.md, covariance).
+  // GTSAM's order and axes are different.
   std::optional<Eigen::Matrix<double, 6, 6>> covariance;
 };
 

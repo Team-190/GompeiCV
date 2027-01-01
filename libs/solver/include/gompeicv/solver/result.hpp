@@ -7,10 +7,10 @@
 #include <optional>
 #include <vector>
 
-// What a tag solver returns (docs/RESULTS.md). Units are metres, radians and pixels.
+// What a tag solver returns. Units are metres, radians and pixels.
 namespace gompeicv::solver {
 
-// The solvers that need no starting guess (docs/SOLVERS.md).
+// The solvers that need no starting guess.
 enum class ClosedForm : std::uint8_t {
   IppeSquare,  // exactly one tag. Gives both poses it could have
   Ippe,        // any number of tags on one plane. Gives both poses too

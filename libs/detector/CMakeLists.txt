@@ -10,8 +10,7 @@ project(
 include(../../cmake/GompeiCV.cmake)
 
 # What every engine shares. Each engine gets a target of its own later, and is
-# never linked from here, so nobody gets one they didn't ask for: NAPA is GPL
-# (docs/decisions/D3-engines-are-targets.md).
+# never linked from here, so nobody gets one they didn't ask for: NAPA is GPL.
 add_library(gompeicv_detector src/version.cpp)
 add_library(gompeicv::detector ALIAS gompeicv_detector)
 target_include_directories(gompeicv_detector PUBLIC include)
