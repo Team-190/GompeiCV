@@ -9,6 +9,7 @@
 
 #include "gompeicv/lens/lens_model.hpp"
 #include "opencv/opencv.hpp"
+#include "solver/check_input.hpp"
 #include "solver/degenerate.hpp"
 
 namespace gompeicv::lens {
@@ -35,31 +36,6 @@ int calibrationFlags(LensModel lensModel) {
       return cv::fisheye::CALIB_RECOMPUTE_EXTRINSIC | cv::fisheye::CALIB_FIX_SKEW;
   }
   return 0;  // LCOV_EXCL_LINE: the switch has every lens model
-}
-
-std::optional<SolverError> checkInput(const SolverInput& input) {
-  if (input.width <= 0 || input.height <= 0) {
-    return SolverError::InvalidInput;
-  }
-  for (const auto& [points, pixels] : input.views) {
-    if (pixels.size() != points.size() || pixels.size() < 4) {
-      return SolverError::InvalidInput;
-    }
-  }
-  if (input.initialGuess.has_value()) {
-    const bool guessIsFisheye =
-        std::holds_alternative<FisheyeDistortion>(input.initialGuess->distortion);
-    if (const bool modelIsFisheye = input.lensModel == LensModel::Fisheye;
-        guessIsFisheye != modelIsFisheye) {
-      return SolverError::InvalidInput;
-    }
-  }
-
-  if (input.views.size() < 2) {
-    return SolverError::TooFewViews;
-  }
-
-  return std::nullopt;
 }
 
 // The guess's coefficients, without the ones the lens model doesn't have: the fit would

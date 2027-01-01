@@ -17,6 +17,9 @@ add_library(
   src/lens.cpp
   src/lens_model.cpp
   src/opencv/opencv.cpp
+  src/solver/check_input.cpp
+  src/solver/cost.cpp
+  src/solver/damped_step.cpp
   src/solver/degenerate.cpp
   src/solver/opencv_solver.cpp
   src/uncertainty/remainder.cpp
@@ -40,13 +43,15 @@ if(GOMPEICV_TESTS)
     tests/lens_test.cpp
     tests/projection_test.cpp
     tests/unprojection_test.cpp
+    tests/solver/cost_test.cpp
+    tests/solver/damped_step_test.cpp
     tests/solver/solver_test.cpp
     tests/support/board_corners.cpp
     tests/support/board_corners_test.cpp
     tests/uncertainty/uncertainty_test.cpp
     tests/version_test.cpp
   )
-  target_include_directories(gompeicv_lens_tests PRIVATE tests)
+  target_include_directories(gompeicv_lens_tests PRIVATE src tests)
   target_link_libraries(gompeicv_lens_tests PRIVATE gompeicv::lens GTest::gtest_main)
   target_compile_definitions(gompeicv_lens_tests PRIVATE GOMPEICV_VERSION="${PROJECT_VERSION}")
   if(COMMAND gompeicv_copy_opencv_libs)
